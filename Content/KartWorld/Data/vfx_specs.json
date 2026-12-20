@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0.0",
+  "project": "KartWorld",
+  "target_platform": "Xbox Series X (4K 60 FPS, 1P-4P Local Split-Screen)",
+  "global_xsx_scalability_budgets": {
+    "Single": {
+      "split_screen_mode": "Single",
+      "max_cpu_particles_per_emitter": 400,
+      "spawn_rate_multiplier": 1.0,
+      "particle_light_quality": 1,
+      "allow_gpu_simulation": true,
+      "cull_distance_cm": 16000.0
+    },
+    "TwoPlayerHorizontal": {
+      "split_screen_mode": "TwoPlayerHorizontal",
+      "max_cpu_particles_per_emitter": 250,
+      "spawn_rate_multiplier": 0.72,
+      "particle_light_quality": 0,
+      "allow_gpu_simulation": true,
+      "cull_distance_cm": 12000.0
+    },
+    "ThreePlayerFavorTop": {
+      "split_screen_mode": "ThreePlayerFavorTop",
+      "max_cpu_particles_per_emitter": 160,
+      "spawn_rate_multiplier": 0.50,
+      "particle_light_quality": 0,
+      "allow_gpu_simulation": false,
+      "cull_distance_cm": 9000.0
+    },
+    "FourPlayerGrid": {
+      "split_screen_mode": "FourPlayerGrid",
+      "max_cpu_particles_per_emitter": 120,
+      "spawn_rate_multiplier": 0.40,
+      "particle_light_quality": 0,
+      "allow_gpu_simulation": false,
+      "cull_distance_cm": 8000.0
+    }
+  },
+  "systems": [
+    {
+      "name": "NS_KW_DriftSparks",
+      "ue5_asset_path": "/Game/KartWorld/VFX/NS_KW_DriftSparks.NS_KW_DriftSparks",
+      "category": "KartCore",
+      "attach_sockets": ["SOCKET_Wheel_RL", "SOCKET_Wheel_RR"],
+      "user_parameters": [
+        {"name": "DriftTier", "type": "int", "default": 0, "notes": "0=None, 1=Tier1(Blue), 2=Tier2(Orange), 3=Tier3(Purple)"},
+        {"name": "Speed01", "type": "float", "default": 0.0}
+      ],
+      "tier_colors_hex": {
+        "Tier1": "#26C6FF",
+        "Tier2": "#FF8014",
+        "Tier3": "#C43BFF"
+      },
+      "sim_target": "CPUSim",
+      "max_particles_1p": 120,
+      "max_particles_4p": 48,
+      "emitters": [
+        {"name": "SparkStreaks", "renderer": "SpriteRenderer", "alignment": "VelocityAligned", "spawn_rate": 85.0, "lifetime": [0.18, 0.34]},
+        {"name": "TierGlowCore", "renderer": "SpriteRenderer", "alignment": "Unaligned", "spawn_rate": 24.0, "lifetime": [0.10, 0.16]}
+      ]
+    },
+    {
+      "name": "NS_KW_BoostExhaustFlames",
+      "ue5_asset_path": "/Game/KartWorld/VFX/NS_KW_BoostExhaustFlames.NS_KW_BoostExhaustFlames",
+      "category": "KartCore",
+      "attach_sockets": ["SOCKET_Exhaust_L", "SOCKET_Exhaust_R"],
+      "user_parameters": [
+        {"name": "BoostSource", "type": "int", "default": 0, "notes": "EKartBoostSource enum ordinal"},
+        {"name": "Speed01", "type": "float", "default": 1.0}
+      ],
+      "sim_target": "CPUSim",
+      "max_particles_1p": 100,
+      "max_particles_4p": 40,
+      "emitters": [
+        {"name": "FlameCone", "renderer": "MeshRenderer", "spawn_rate": 40.0, "lifetime": [0.12, 0.22]},
+        {"name": "ExhaustEmbers", "renderer": "SpriteRenderer", "alignment": "VelocityAligned", "spawn_rate": 60.0, "lifetime": [0.22, 0.42]}
+      ]
+    },
+    {
+      "name": "NS_KW_EspressoTripleBurst",
+      "ue5_asset_path": "/Game/KartWorld/VFX/NS_KW_EspressoTripleBurst.NS_KW_EspressoTripleBurst",
+      "category": "ItemUtility",
+      "item_type": "EspressoTripleBoost",
+      "attach_sockets": ["SOCKET_Exhaust_L", "SOCKET_Exhaust_R"],
+      "user_parameters": [
+        {"name": "Speed01", "type": "float", "default": 1.0},
+        {"name": "BoostSource", "type": "int", "default": 5}
+      ],
+      "sim_target": "CPUSim",
+      "max_particles_1p": 110,
+      "max_particles_4p": 44,
+      "emitters": [
+        {"name": "LimeSpeedRings", "renderer": "RibbonRenderer", "spawn_burst": 18, "lifetime": [0.35, 0.55]},
+        {"name": "SteamCremaPuffs", "renderer": "SpriteRenderer", "spawn_burst": 32, "lifetime": [0.25, 0.48]}
+      ]
+    },
+    {
+      "name": "NS_KW_HaggisBombDizzy",
+      "ue5_asset_path": "/Game/KartWorld/VFX/NS_KW_HaggisBombDizzy.NS_KW_HaggisBombDizzy",
+      "category": "ItemOffensive",
+      "item_type": "HaggisBomb",
+      "attach_sockets": ["SOCKET_VFX_Core"],
+      "user_parameters": [
+        {"name": "ExplosionRadiusCm", "type": "float", "default": 650.0}
+      ],
+      "sim_target": "CPUSim",
+      "max_particles_1p": 180,
+      "max_particles_4p": 72,
+      "emitters": [
+        {"name": "ToonBlastFlash", "renderer": "SpriteRenderer", "spawn_burst": 16, "lifetime": [0.25, 0.45]},
+        {"name": "DizzyGreenCloud", "renderer": "SpriteRenderer", "spawn_rate": 38.0, "lifetime": [1.20, 2.20]},
+        {"name": "ComicDizzyStars", "renderer": "SpriteRenderer", "spawn_burst": 24, "lifetime": [0.90, 1.50]}
+      ]
+    },
+    {
+      "name": "NS_KW_BagpipeSonicWave",
+      "ue5_asset_path": "/Game/KartWorld/VFX/NS_KW_BagpipeSonicWave.NS_KW_BagpipeSonicWave",
+      "category": "ItemOffensive",
+      "item_type": "BagpipeSonicBlast",
+      "attach_sockets": ["SOCKET_VFX_Core"],
+      "user_parameters": [
+        {"name": "WaveRangeCm", "type": "float", "default": 1200.0}
+      ],
+      "sim_target": "CPUSim",
+      "max_particles_1p": 90,
+      "max_particles_4p": 36,
+      "emitters": [
+        {"name": "ExpandingSoundRings", "renderer": "MeshRenderer", "spawn_burst": 6, "lifetime": [0.55, 0.85]},
+        {"name": "FloatingMusicNotes", "renderer": "SpriteRenderer", "spawn_burst": 28, "lifetime": [0.65, 1.15]}
+      ]
+    },
+    {
+      "name": "NS_KW_MapleSyrupSplat",
+      "ue5_asset_path": "/Game/KartWorld/VFX/NS_KW_MapleSyrupSplat.NS_KW_MapleSyrupSplat",
+      "category": "ItemOffensive",
+      "item_type": "SyrupSlick",
+      "attach_sockets": ["SOCKET_VFX_Core"],
+      "user_parameters": [
+        {"name": "SplatScale", "type": "float", "default": 1.0}
+      ],
+      "sim_target": "CPUSim",
+      "max_particles_1p": 100,
+      "max_particles_4p": 40,
+      "emitters": [
+        {"name": "AmberDroplets", "renderer": "SpriteRenderer", "spawn_burst": 42, "lifetime": [0.35, 0.72]},
+        {"name": "StickyBubblePop", "renderer": "SpriteRenderer", "spawn_rate": 8.0, "lifetime": [0.60, 1.10]}
+      ]
+    },
+    {
+      "name": "NS_KW_SambaRocketConfetti",
+      "ue5_asset_path": "/Game/KartWorld/VFX/NS_KW_SambaRocketConfetti.NS_KW_SambaRocketConfetti",
+      "category": "ItemOffensive",
+      "item_type": "SambaRocket",
+      "attach_sockets": ["SOCKET_VFX_Core"],
+      "user_parameters": [
+        {"name": "RocketSpeed01", "type": "float", "default": 1.0}
+      ],
+      "sim_target": "CPUSim",
+      "max_particles_1p": 160,
+      "max_particles_4p": 64,
+      "emitters": [
+        {"name": "ConfettiStreamers", "renderer": "SpriteRenderer", "spawn_rate": 72.0, "lifetime": [0.45, 0.85]},
+        {"name": "CarnivalRibbonTrail", "renderer": "RibbonRenderer", "spawn_rate": 30.0, "lifetime": [0.30, 0.45]}
+      ]
+    },
+    {
+      "name": "NS_KW_CurlingStoneIceTrail",
+      "ue5_asset_path": "/Game/KartWorld/VFX/NS_KW_CurlingStoneIceTrail.NS_KW_CurlingStoneIceTrail",
+      "category": "ItemOffensive",
+      "item_type": "CurlingStone",
+      "attach_sockets": ["SOCKET_VFX_Core"],
+      "user_parameters": [
+        {"name": "BounceImpulse", "type": "float", "default": 0.0}
+      ],
+      "sim_target": "CPUSim",
+      "max_particles_1p": 110,
+      "max_particles_4p": 44,
+      "emitters": [
+        {"name": "FrostCrystals", "renderer": "SpriteRenderer", "spawn_rate": 50.0, "lifetime": [0.30, 0.55]},
+        {"name": "IceMistRibbon", "renderer": "RibbonRenderer", "spawn_rate": 24.0, "lifetime": [0.40, 0.65]}
+      ]
+    },
+    {
+      "name": "NS_KW_TartanShieldBubble",
+      "ue5_asset_path": "/Game/KartWorld/VFX/NS_KW_TartanShieldBubble.NS_KW_TartanShieldBubble",
+      "category": "ItemDefensive",
+      "item_type": "TartanShield",
+      "attach_sockets": ["SOCKET_VFX_Core"],
+      "user_parameters": [
+        {"name": "ShieldHealth01", "type": "float", "default": 1.0}
+      ],
+      "sim_target": "CPUSim",
+      "max_particles_1p": 80,
+      "max_particles_4p": 32,
+      "emitters": [
+        {"name": "ArgyleRuneOrbit", "renderer": "SpriteRenderer", "spawn_rate": 16.0, "lifetime": [0.80, 1.20]},
+        {"name": "ImpactShimmerBurst", "renderer": "SpriteRenderer", "spawn_burst": 36, "lifetime": [0.25, 0.45]}
+      ]
+    },
+    {
+      "name": "NS_KW_BeaverDamSplinters",
+      "ue5_asset_path": "/Game/KartWorld/VFX/NS_KW_BeaverDamSplinters.NS_KW_BeaverDamSplinters",
+      "category": "ItemDefensive",
+      "item_type": "BeaverDam",
+      "attach_sockets": ["SOCKET_VFX_Core"],
+      "user_parameters": [
+        {"name": "ImpactVelocity", "type": "float", "default": 1200.0}
+      ],
+      "sim_target": "CPUSim",
+      "max_particles_1p": 120,
+      "max_particles_4p": 48,
+      "emitters": [
+        {"name": "WoodChipChunks", "renderer": "MeshRenderer", "spawn_burst": 28, "lifetime": [0.55, 1.05]},
+        {"name": "SawdustPuff", "renderer": "SpriteRenderer", "spawn_burst": 24, "lifetime": [0.40, 0.80]}
+      ]
+    },
+    {
+      "name": "NS_KW_MooseAntlerRamAura",
+      "ue5_asset_path": "/Game/KartWorld/VFX/NS_KW_MooseAntlerRamAura.NS_KW_MooseAntlerRamAura",
+      "category": "ItemUtility",
+      "item_type": "MooseAntlerRam",
+      "attach_sockets": ["SOCKET_VFX_Core", "SOCKET_Exhaust_L", "SOCKET_Exhaust_R"],
+      "user_parameters": [
+        {"name": "Speed01", "type": "float", "default": 1.0},
+        {"name": "BoostSource", "type": "int", "default": 6}
+      ],
+      "sim_target": "CPUSim",
+      "max_particles_1p": 140,
+      "max_particles_4p": 56,
+      "emitters": [
+        {"name": "GoldenAuraSparks", "renderer": "SpriteRenderer", "spawn_rate": 64.0, "lifetime": [0.25, 0.48]},
+        {"name": "AntlerShockRibbon", "renderer": "RibbonRenderer", "spawn_rate": 26.0, "lifetime": [0.20, 0.36]}
+      ]
+    }
+  ]
+}

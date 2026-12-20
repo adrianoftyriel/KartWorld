@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0.0",
+  "project": "KartWorld",
+  "reference_resolution": {"width": 3840, "height": 2160},
+  "dpi_scale_rule": "ShortestSide",
+  "xbox_title_safe_margin_percent": 5.0,
+  "per_player_widget": {
+    "asset_path": "/Game/KartWorld/UI/HUD/WBP_KartHUD.WBP_KartHUD",
+    "parent_cpp_class": "/Script/KartWorld.KartHUDWidget",
+    "attachment_api": "AddToPlayerScreen(10)",
+    "root_wrapper": "USafeZone (outer-edge-only SafeZonePadding supplied by OnSplitScreenLayoutChanged)",
+    "bound_cpp_events": [
+      "OnSpeedChanged(float SpeedKph, float Speed01)",
+      "OnLapChanged(int32 Lap, int32 TotalLaps)",
+      "OnPlaceChanged(int32 NewPlace, int32 OldPlace, int32 NumRacers)",
+      "OnDriftTierChanged(EKartDriftTier NewTier)",
+      "OnBoostStateChanged(bool bBoosting, float Boost01)",
+      "OnItemChanged(EKartItemType Item, int32 Charges)",
+      "OnItemRouletteStarted()",
+      "OnItemRouletteTick(EKartItemType DisplayItem)",
+      "OnItemRouletteFinished(EKartItemType FinalItem)",
+      "OnCountdown(int32 Value)",
+      "OnRaceStateChanged(EKartRaceState NewState)",
+      "OnWrongWay(bool bWrongWay)",
+      "OnLapCompleted(int32 CompletedLap, float LapTime, bool bIsBestLap)",
+      "OnRaceFinished(int32 FinalPlace, float TotalTime)",
+      "OnMinimapUpdated(const TArray<FKartMinimapBlip>& Blips)",
+      "OnSplitScreenLayoutChanged(EKartSplitScreenMode Mode, int32 NumPlayers, int32 PlayerIndex, FMargin SafeZonePadding)",
+      "OnControllerDisconnected(bool bDisconnected)"
+    ],
+    "bound_cpp_getters": [
+      "GetHUDData",
+      "GetMinimapBlips",
+      "GetOwningKart",
+      "GetSplitScreenMode",
+      "GetLocalPlayerIndex",
+      "GetEffectiveSafeZonePadding"
+    ],
+    "widgets": [
+      {
+        "name": "SafeZoneRoot",
+        "class": "USafeZone",
+        "anchor": "Fill",
+        "notes": "Applies outer-edge-only 5% Xbox TV title-safe margin via OnSplitScreenLayoutChanged SafeZonePadding"
+      },
+      {
+        "name": "ItemRouletteBox",
+        "class": "UOverlay",
+        "anchor": "TopLeft",
+        "size_4k_1p": [280, 280],
+        "children": ["IMG_ItemFrame", "IMG_ItemIcon", "TXT_ItemCharges", "ANIM_RouletteSpin"]
+      },
+      {
+        "name": "LapBadge",
+        "class": "UHorizontalBox",
+        "anchor": "TopRight",
+        "size_4k_1p": [360, 120],
+        "children": ["IMG_LapFlag", "TXT_LapValue"]
+      },
+      {
+        "name": "PlaceBadge",
+        "class": "UOverlay",
+        "anchor": "BottomLeft",
+        "size_4k_1p": [300, 240],
+        "children": ["IMG_PlaceBacking", "TXT_PlaceNumber", "TXT_PlaceOrdinal"]
+      },
+      {
+        "name": "SpeedometerAndDriftCluster",
+        "class": "UVerticalBox",
+        "anchor": "BottomRight",
+        "size_4k_1p": [440, 240],
+        "children": ["TXT_SpeedKph", "PB_SpeedArc", "PB_DriftChargeBar", "IMG_BoostFlameBadge"]
+      },
+      {
+        "name": "MinimapPanel",
+        "class": "UCanvasPanel",
+        "anchor": "CenterRight",
+        "size_4k_1p": [380, 380],
+        "children": ["IMG_TrackOutline", "CANVAS_RacerBlips"]
+      },
+      {
+        "name": "CountdownBanner",
+        "class": "UOverlay",
+        "anchor": "Center",
+        "size_4k_1p": [720, 320],
+        "children": ["TXT_CountdownValue", "ANIM_CountdownPop"]
+      },
+      {
+        "name": "WrongWayAlert",
+        "class": "UOverlay",
+        "anchor": "TopCenter",
+        "size_4k_1p": [640, 140],
+        "children": ["IMG_WrongWayArrow", "TXT_WrongWayLabel"]
+      },
+      {
+        "name": "LapBestTimeToast",
+        "class": "UBorder",
+        "anchor": "TopCenter",
+        "size_4k_1p": [540, 96],
+        "children": ["TXT_LapTimeToast"]
+      },
+      {
+        "name": "LocalDisconnectBanner",
+        "class": "UBorder",
+        "anchor": "Center",
+        "size_4k_1p": [680, 180],
+        "children": ["TXT_ReconnectPrompt"]
+      }
+    ]
+  },
+  "global_overlay_widgets": [
+    {
+      "name": "WBP_PauseMenu",
+      "asset_path": "/Game/KartWorld/UI/Overlays/WBP_PauseMenu.WBP_PauseMenu",
+      "attachment_api": "AddToViewport(100)",
+      "notes": "Shared global overlay triggered by Pause button or Xbox PLM ApplicationWillDeactivateDelegate."
+    },
+    {
+      "name": "WBP_ControllerDisconnectModal",
+      "asset_path": "/Game/KartWorld/UI/Overlays/WBP_ControllerDisconnectModal.WBP_ControllerDisconnectModal",
+      "attachment_api": "AddToViewport(120)",
+      "notes": "Mandatory Xbox XR modal shown when any active LocalPlayer controller disconnects via IPlatformInputDeviceMapper."
+    },
+    {
+      "name": "WBP_PodiumResults",
+      "asset_path": "/Game/KartWorld/UI/Overlays/WBP_PodiumResults.WBP_PodiumResults",
+      "attachment_api": "AddToViewport(90)",
+      "notes": "Full-screen 4K race standings table + RestartRace / ReturnToMenu actions."
+    }
+  ],
+  "split_screen_profiles": {
+    "Single": {
+      "viewport_px": [3840, 2160],
+      "hud_scale": 1.0,
+      "font_scale": 1.0,
+      "minimap_visible": true,
+      "minimap_size_px": [380, 380],
+      "item_box_size_px": [280, 280],
+      "compact_speedometer": false,
+      "safe_zone_outer_edges": "All (Top, Bottom, Left, Right)"
+    },
+    "TwoPlayerHorizontal": {
+      "viewport_px": [3840, 1080],
+      "hud_scale": 0.78,
+      "font_scale": 0.85,
+      "minimap_visible": true,
+      "minimap_size_px": [260, 260],
+      "item_box_size_px": [210, 210],
+      "compact_speedometer": true,
+      "safe_zone_outer_edges": "P0: Left/Top/Right; P1: Left/Bottom/Right"
+    },
+    "ThreePlayerFavorTop": {
+      "viewport_px": [1920, 1080],
+      "hud_scale": 0.68,
+      "font_scale": 0.78,
+      "minimap_visible": true,
+      "minimap_size_px": [210, 210],
+      "item_box_size_px": [180, 180],
+      "compact_speedometer": true,
+      "safe_zone_outer_edges": "Outer TV edges per player slot"
+    },
+    "FourPlayerGrid": {
+      "viewport_px": [1920, 1080],
+      "hud_scale": 0.64,
+      "font_scale": 0.75,
+      "minimap_visible": true,
+      "minimap_size_px": [196, 196],
+      "item_box_size_px": [168, 168],
+      "compact_speedometer": true,
+      "safe_zone_outer_edges": "P0: Top/Left; P1: Top/Right; P2: Bottom/Left; P3: Bottom/Right"
+    }
+  }
+}

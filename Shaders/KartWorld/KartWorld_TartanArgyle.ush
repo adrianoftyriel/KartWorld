@@ -1,0 +1,106 @@
+// =============================================================================
+// KartWorld_TartanArgyle.ush
+// Procedural Scottish Tartan Plaid & Diamond Argyle Material Functions
+// Zero texture memory overhead — razor-sharp at native 4K (3840x2160) on XSX!
+// Used by: SK_Kart_ArgyleBuggy, SK_Kart_BagpipeRocket, SM_Item_TartanShield,
+//          SM_Track_SC_TartanBoostPad, SK_Char_HighlandShepherd, SK_Char_Bagpiper
+// =============================================================================
+
+#ifndef KARTWORLD_TARTAN_ARGYLE_USH
+#define KARTWORLD_TARTAN_ARGYLE_USH
+
+// Helper: symmetric band mask around center in wrapped [0, 1) domain
+float KW_SymmetricBand(float Coord, float Center, float HalfWidth, float EdgeAA)
+{
+    float d = abs(frac(Coord - Center + 0.5f) - 0.5f);
+    return 1.0f - smoothstep(HalfWidth - EdgeAA, HalfWidth + EdgeAA, d);
+}
+
+// -----------------------------------------------------------------------------
+// Procedural Woven Scottish Highland Tartan (with 2/2 diagonal twill weave)
+// -----------------------------------------------------------------------------
+float3 KW_ProceduralTartan(
+    float2 UV,
+    float TileScale,
+    float3 PrimaryColor,      // e.g. Highland Crimson (0.74, 0.11, 0.16)
+    float3 SecondaryColor,    // e.g. Forest Green     (0.09, 0.36, 0.22)
+    float3 AccentColor,       // e.g. Deep Navy        (0.08, 0.14, 0.30)
+    float3 OvercheckColor,    // e.g. Royal Gold       (0.95, 0.78, 0.16)
+    float WeaveScale)
+{
+    float2 p = UV * max(TileScale, 0.01f);
+    float2 f = frac(p);
+    float aa = 0.008f;
+
+    // 1D sett evaluation function applied to Warp (X) and Weft (Y)
+    float warpSec = KW_SymmetricBand(f.x, 0.50f, 0.18f, aa);
+    float warpAcc = KW_SymmetricBand(f.x, 0.50f, 0.055f, aa);
+    float warpOver = KW_SymmetricBand(f.x, 0.00f, 0.022f, aa)
+                   + KW_SymmetricBand(f.x, 0.25f, 0.014f, aa)
+                   + KW_SymmetricBand(f.x, 0.75f, 0.014f, aa);
+
+    float3 warpCol = lerp(PrimaryColor, SecondaryColor, warpSec);
+    warpCol = lerp(warpCol, AccentColor, warpAcc);
+    warpCol = lerp(warpCol, OvercheckColor, saturate(warpOver));
+
+    float weftSec = KW_SymmetricBand(f.y, 0.50f, 0.18f, aa);
+    float weftAcc = KW_SymmetricBand(f.y, 0.50f, 0.055f, aa);
+    float weftOver = KW_SymmetricBand(f.y, 0.00f, 0.022f, aa)
+                   + KW_SymmetricBand(f.y, 0.25f, 0.014f, aa)
+                   + KW_SymmetricBand(f.y, 0.75f, 0.014f, aa);
+
+    float3 weftCol = lerp(PrimaryColor, SecondaryColor, weftSec);
+    weftCol = lerp(weftCol, AccentColor, weftAcc);
+    weftCol = lerp(weftCol, OvercheckColor, saturate(weftOver));
+
+    // Classic 2/2 Scottish twill diagonal weave blend
+    float twillPhase = frac((p.x + p.y) * max(WeaveScale, 4.0f));
+    float twillMask = smoothstep(0.42f, 0.58f, twillPhase);
+    float3 woven = lerp(warpCol, weftCol, lerp(0.32f, 0.68f, twillMask));
+
+    // Subtle thread micro-shading
+    float threadVar = 0.94f + 0.06f * sin((p.x - p.y) * max(WeaveScale, 4.0f) * 6.283185f);
+    return woven * threadVar;
+}
+
+// -----------------------------------------------------------------------------
+// Procedural Scottish Argyle Pattern (Alternating Diamonds + Stitched Raker Lines)
+// -----------------------------------------------------------------------------
+float3 KW_ProceduralArgyle(
+    float2 UV,
+    float TileScale,
+    float2 AspectRatio,       // e.g. (1.0, 1.45) for tall classic argyle diamonds
+    float3 BaseColor,         // e.g. Argyle Navy      (0.12, 0.20, 0.42)
+    float3 DiamondColorA,     // e.g. Thistle Purple   (0.56, 0.20, 0.68)
+    float3 DiamondColorB,     // e.g. Highland Cream   (0.92, 0.88, 0.78)
+    float3 RakerLineColor)    // e.g. Royal Gold       (0.96, 0.76, 0.16)
+{
+    float2 p = UV * max(TileScale, 0.01f) * AspectRatio;
+    float2 cell = floor(p);
+    float2 f = frac(p) - 0.5f;
+    float aa = 0.012f;
+
+    // Manhattan (L1) distance defines diamond inside each cell
+    float manhattan = abs(f.x) + abs(f.y);
+    float inDiamond = 1.0f - smoothstep(0.49f - aa, 0.51f + aa, manhattan);
+
+    // Checkerboard parity alternates DiamondColorA and DiamondColorB
+    float parity = fmod(abs(cell.x + cell.y), 2.0f);
+    float3 diamondCol = lerp(DiamondColorA, DiamondColorB, step(0.5f, parity));
+    float3 col = lerp(BaseColor, diamondCol, inDiamond);
+
+    // Crisp diagonal raker cross-stitch lines passing through diamond centers
+    float diagA = abs(f.x - f.y);
+    float diagB = abs(f.x + f.y);
+    float lineMask = max(
+        1.0f - smoothstep(0.018f - aa * 0.5f, 0.018f + aa * 0.5f, diagA),
+        1.0f - smoothstep(0.018f - aa * 0.5f, 0.018f + aa * 0.5f, diagB));
+
+    // Dashed stitch modulation along raker lines
+    float stitch = smoothstep(0.25f, 0.35f, frac((p.x + p.y) * 6.0f));
+    float rakerStrength = lineMask * lerp(0.55f, 1.0f, stitch);
+
+    return lerp(col, RakerLineColor, rakerStrength);
+}
+
+#endif // KARTWORLD_TARTAN_ARGYLE_USH

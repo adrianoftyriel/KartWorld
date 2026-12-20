@@ -1,0 +1,123 @@
+// =============================================================================
+// KartWorld_TrackFX.ush
+// Procedural Track & Hazard Material Functions:
+//   1. Maple Syrup Glossy Flow (Canada Maple Vat & Poutine Slick)
+//   2. Icy River Specular Shimmer (Canada Ice Shortcut & Curling Stone trail)
+//   3. Animated Boost Pad Chevron Scroll (Canada, Scotland, Brazil boost pads)
+//   4. Carnival Glitter & Confetti Shimmer (Brazil Carnival Float & Samba Rocket)
+// =============================================================================
+
+#ifndef KARTWORLD_TRACK_FX_USH
+#define KARTWORLD_TRACK_FX_USH
+
+// Deterministic 2D hash -> [0, 1]
+float KW_Hash21(float2 p)
+{
+    p = frac(p * float2(123.34f, 456.21f));
+    p += dot(p, p + 45.32f);
+    return frac(p.x * p.y);
+}
+
+// -----------------------------------------------------------------------------
+// 1. Viscous Maple Syrup Flow & Glossy Honey Sheen (Canada)
+// -----------------------------------------------------------------------------
+float3 KW_MapleSyrupFlow(
+    float2 UV,
+    float Time,
+    float FlowSpeed,
+    float3 DeepAmber,
+    float3 GoldenHighlight,
+    out float OutRoughness)
+{
+    float2 flowUV = UV * float2(2.0f, 3.5f) + float2(0.0f, -Time * FlowSpeed);
+    float rippleA = sin(flowUV.x * 6.283185f + sin(flowUV.y * 4.5f) * 1.4f);
+    float rippleB = cos(flowUV.y * 8.0f - Time * FlowSpeed * 2.2f + flowUV.x * 3.0f);
+    float thickWave = saturate((rippleA * 0.5f + rippleB * 0.5f) * 0.5f + 0.5f);
+
+    float glossSpec = smoothstep(0.68f, 0.92f, thickWave);
+    OutRoughness = lerp(0.16f, 0.06f, glossSpec);
+    return lerp(DeepAmber, GoldenHighlight, thickWave * 0.72f + glossSpec * 0.28f);
+}
+
+// -----------------------------------------------------------------------------
+// 2. Frosted Icy River Specular Shimmer (Canada Shortcut Bridge)
+// -----------------------------------------------------------------------------
+float3 KW_IcyRiverShimmer(
+    float2 UV,
+    float3 NormalWS,
+    float3 ViewDirWS,
+    float Time,
+    float3 BaseIceColor,
+    float3 SparkleColor)
+{
+    float3 N = normalize(NormalWS);
+    float3 V = normalize(ViewDirWS);
+    float fresnel = pow(1.0f - saturate(dot(N, V)), 2.8f);
+
+    // Subtle crystalline micro-facets that twinkle as the kart speeds past
+    float2 cell = floor(UV * 28.0f);
+    float h = KW_Hash21(cell);
+    float twinkle = pow(saturate(sin(Time * 3.8f + h * 62.83f + dot(V.xy, float2(14.0f, 9.0f))) * 0.5f + 0.5f), 8.0f);
+    float crystalMask = step(0.84f, h) * twinkle;
+
+    // Subtle frozen river flow streaks
+    float streak = sin(UV.x * 22.0f + sin(UV.y * 9.0f) * 1.5f) * 0.5f + 0.5f;
+    float3 iceBody = BaseIceColor * lerp(0.88f, 1.12f, streak);
+    return iceBody + SparkleColor * (fresnel * 0.55f + crystalMask * 1.35f);
+}
+
+// -----------------------------------------------------------------------------
+// 3. Animated Boost Pad Chevron Scroll (Canada / Scotland / Brazil)
+// -----------------------------------------------------------------------------
+float3 KW_BoostPadChevronScroll(
+    float2 UV,
+    float Time,
+    float ScrollSpeed,
+    float ChevronCount,
+    float3 BaseColor,
+    float3 ChevronColor,
+    float EmissiveBoost)
+{
+    // Center X around 0 so chevron points forward along +V / -Y
+    float cx = abs(UV.x - 0.5f) * 2.0f;
+    float scrolledV = frac((UV.y - cx * 0.45f) * max(ChevronCount, 1.0f) - Time * ScrollSpeed);
+
+    float band = smoothstep(0.18f, 0.26f, scrolledV) * (1.0f - smoothstep(0.56f, 0.64f, scrolledV));
+    float sideFade = 1.0f - smoothstep(0.86f, 0.98f, cx);
+    float pulse = 0.85f + 0.15f * sin(Time * 9.0f);
+
+    float mask = saturate(band * sideFade);
+    return lerp(BaseColor, ChevronColor * EmissiveBoost * pulse, mask);
+}
+
+// -----------------------------------------------------------------------------
+// 4. Carnival Glitter & Confetti Iridescent Sparkle (Brazil)
+// -----------------------------------------------------------------------------
+float3 KW_CarnivalConfettiGlitter(
+    float2 UV,
+    float3 ViewDirWS,
+    float Time,
+    float Density,
+    float3 BaseColor)
+{
+    float2 grid = UV * max(Density, 8.0f);
+    float2 cell = floor(grid);
+    float2 local = frac(grid) - 0.5f;
+
+    float h1 = KW_Hash21(cell);
+    float h2 = KW_Hash21(cell + 17.3f);
+
+    float dist = length(local);
+    float dotMask = (1.0f - smoothstep(0.18f, 0.28f, dist)) * step(0.65f, h1);
+    float shimmer = pow(saturate(sin(Time * 6.5f + h2 * 40.0f + ViewDirWS.x * 12.0f) * 0.5f + 0.5f), 4.0f);
+
+    // Cycle vibrant Brazil Carnival hues: Gold, Teal, Magenta
+    float3 colA = float3(1.00f, 0.84f, 0.08f);
+    float3 colB = float3(0.06f, 0.88f, 0.82f);
+    float3 colC = float3(0.96f, 0.14f, 0.58f);
+    float3 confettiCol = (h2 < 0.33f) ? colA : ((h2 < 0.66f) ? colB : colC);
+
+    return BaseColor + confettiCol * (dotMask * (0.45f + shimmer * 1.4f));
+}
+
+#endif // KARTWORLD_TRACK_FX_USH
