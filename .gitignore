@@ -1,0 +1,104 @@
+# =====================================================================
+# KartWorld .gitignore (Unreal Engine 5 / Xbox Series X GDKX)
+# =====================================================================
+
+# --- Oversized upstream files we never track (LFS bandwidth) ---------
+Content/Exported/Sounds/Karts/WAV_BowsersCastle.uasset
+Content/StarterContent/HDRI/HDRI_Epic_Courtyard_Daylight.uasset
+
+# --- Visual Studio / Rider / VSCode -----------------------------------
+.vs/
+.vscode/*
+.idea/*
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+*.xcodeproj
+*.xcworkspace
+*.user
+
+# --- Compiled output ---------------------------------------------------
+*.slo
+*.lo
+*.o
+*.obj
+*.gch
+*.pch
+*.dll
+*.so
+*.dylib
+*.mod
+*.lai
+*.la
+*.a
+*.lib
+*.exe
+*.out
+*.app
+*.ipa
+bin/
+obj/
+
+# --- Unreal generated dirs ---------------------------------------------
+Binaries/
+Plugins/**/Binaries/
+Intermediate/
+Plugins/**/Intermediate/
+Saved/
+DerivedDataCache/
+.vsconfig
+
+# Built data for maps
+*_BuiltData.uasset
+
+# World Partition external actors/objects are per-developer cache only if you do not use OFPA.
+# KartWorld does NOT use World Partition; ignore the dirs if the editor generates them locally.
+Content/__ExternalActors__/*
+Content/__ExternalObjects__/*
+
+# --- Build/ : TRACK platform build config + icons -------------------------
+# (upstream ignored Build/* wholesale which would drop Build/XSX/MicrosoftGame.config)
+Build/Receipts/
+Build/*/Staging/
+Build/*/Staged/
+Build/*/Layout/
+Build/*/Packages/
+Build/*/Obj/
+Build/*/Intermediate/
+Build/**/*.xvc
+Build/**/*.msixvc
+Build/**/*.ekb
+# Packaged output directories
+/Windows/
+/WindowsNoEditor/
+/Packages/
+/ArchiveOutput/
+/StagedBuilds/
+
+# --- CI / scripts -----------------------------------------------------
+Scripts/*.local.ps1
+Scripts/*.local.sh
+*.secrets.json
+.env
+.env.*
+
+# --- DCC / Blender temp (generated meshes under Content/KartWorld/Meshes ARE tracked via LFS) ---
+*.blend1
+*.blend2
+__pycache__/
+*.pyc
+Tools/BlenderGen/.cache/
+
+# --- OS junk ------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*~
+
+# --- Misc -------------------------------------------------------------
+SourceArt/**/*.png
+SourceArt/**/*.tga

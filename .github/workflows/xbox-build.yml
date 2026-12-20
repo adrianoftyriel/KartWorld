@@ -1,0 +1,267 @@
+name: Xbox Series X Build
+
+# KartWorld - UE5 + GDKX (ID@Xbox) packaging pipeline.
+#  * lint        : cheap static checks on a GitHub-hosted runner.
+#  * xsx-package : BuildCookRun -platform=XSX (+ optional deploy) on the self-hosted GDKX runner.
+# The self-hosted runner must carry labels: self-hosted, windows, x64, ue5-xsx and have
+# UE_ROOT (UE5 source/binary engine with the XSX platform extension), the Microsoft GDK(X)
+# (GameDK / GameDKLatest env vars, xbapp.exe) and git-lfs installed.
+# Secrets (Device Portal only): DEVICE_PORTAL_USER, DEVICE_PORTAL_PASSWORD.
+
+on:
+  push:
+    branches: [main, kartworld-ue5-xsx]
+    paths-ignore:
+      - 'Docs/**'
+      - '**/*.md'
+      - 'LICENSE*'
+  pull_request:
+    paths-ignore:
+      - 'Docs/**'
+      - '**/*.md'
+      - 'LICENSE*'
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: 'Build configuration'
+        type: choice
+        options: [Development, Shipping, Test]
+        default: Development
+      deploy_method:
+        description: 'Deploy to a console after packaging'
+        type: choice
+        options: ['None', xbapp, DevicePortal]
+        default: 'None'
+      console_ip:
+        description: 'Console IP / hostname (required for DevicePortal, optional for xbapp)'
+        type: string
+        required: false
+        default: ''
+
+concurrency:
+  group: xbox-build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout (no LFS needed for lint)
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Validate MicrosoftGame.config, .uproject and .gitattributes
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import glob, json, re, sys
+          import xml.etree.ElementTree as ET
+
+          errors = []
+
+          # --- Build/XSX/MicrosoftGame.config: XML well-formedness + required nodes
+          cfg = "Build/XSX/MicrosoftGame.config"
+          try:
+              root = ET.parse(cfg).getroot()
+              if root.tag != "Game":
+                  errors.append(f"{cfg}: root element is <{root.tag}>, expected <Game>")
+              for req in ("Identity", "ExecutableList", "ShellVisuals"):
+                  if root.find(req) is None:
+                      errors.append(f"{cfg}: missing <{req}>")
+              ident = root.find("Identity")
+              if ident is not None and not ident.get("Name"):
+                  errors.append(f"{cfg}: <Identity> has no Name")
+              print(f"OK  {cfg} is well-formed XML")
+          except FileNotFoundError:
+              errors.append(f"{cfg}: file not found")
+          except ET.ParseError as e:
+              errors.append(f"{cfg}: XML parse error: {e}")
+
+          # --- *.uproject: JSON + sanity
+          projects = glob.glob("*.uproject")
+          if not projects:
+              errors.append("no *.uproject at repository root")
+          for p in projects:
+              try:
+                  with open(p, encoding="utf-8-sig") as fh:
+                      data = json.load(fh)
+                  if "EngineAssociation" not in data:
+                      errors.append(f"{p}: missing EngineAssociation")
+                  if not isinstance(data.get("Modules", []), list):
+                      errors.append(f"{p}: Modules is not a list")
+                  print(f"OK  {p} is valid JSON (EngineAssociation={data.get('EngineAssociation')})")
+              except Exception as e:
+                  errors.append(f"{p}: invalid JSON: {e}")
+
+          # --- .gitattributes must route binary game assets through Git LFS
+          try:
+              attrs = open(".gitattributes", encoding="utf-8").read().splitlines()
+              for ext in ("uasset", "umap", "fbx", "glb"):
+                  pat = re.compile(r"^\s*\*\." + ext + r"\s.*filter=lfs", re.I)
+                  if not any(pat.search(l) for l in attrs):
+                      errors.append(f".gitattributes: no LFS rule for *.{ext}")
+              print("OK  .gitattributes checked for LFS rules")
+          except FileNotFoundError:
+              errors.append(".gitattributes: file not found")
+
+          for e in errors:
+              print(f"::error::{e}")
+          sys.exit(1 if errors else 0)
+          PY
+
+      - name: Shell script syntax
+        shell: bash
+        run: |
+          for f in Scripts/*.sh; do
+            [ -e "$f" ] || continue
+            bash -n "$f" && echo "OK  $f"
+          done
+
+      - name: Upstream IP quarantine status (informational)
+        shell: bash
+        continue-on-error: true
+        run: |
+          if [ -x Scripts/strip-upstream-ip.sh ] || [ -f Scripts/strip-upstream-ip.sh ]; then
+            n=$(bash Scripts/strip-upstream-ip.sh --list-only | wc -l)
+            if [ "$n" -gt 0 ]; then
+              echo "::warning::$n upstream Nintendo/Mario IP assets still present (see Docs/IP_Quarantine_Report.md). Must be 0 before a Shipping build."
+            fi
+          fi
+
+  xsx-package:
+    name: xsx-package
+    needs: lint
+    # Never run untrusted fork PR code on the self-hosted console build machine.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, windows, x64, ue5-xsx]
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      CONFIGURATION: ${{ inputs.configuration || 'Development' }}
+      DEPLOY_METHOD: ${{ inputs.deploy_method || 'None' }}
+      CONSOLE_IP: ${{ inputs.console_ip || '' }}
+      ARCHIVE_DIR: ${{ github.workspace }}\Saved\Archive\XSX
+      METADATA_DIR: ${{ github.workspace }}\Saved\PackageMetadata
+    steps:
+      - name: Checkout (with Git LFS)
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          fetch-depth: 0
+
+      - name: Check build environment (UE_ROOT, GDKX, xbapp)
+        run: |
+          $errors = @()
+          $runUat = if ($env:UE_ROOT) { Join-Path $env:UE_ROOT 'Engine\Build\BatchFiles\RunUAT.bat' } else { $null }
+          if (-not $env:UE_ROOT) { $errors += 'UE_ROOT is not set on this runner' }
+          elseif (-not (Test-Path -LiteralPath $runUat)) { $errors += "RunUAT.bat not found: $runUat" }
+          else { Write-Host "UE_ROOT   = $env:UE_ROOT" }
+
+          if (-not $env:GameDK) { $errors += 'GameDK is not set (GDKX not installed?)' } else { Write-Host "GameDK    = $env:GameDK" }
+          if (-not $env:GameDKLatest) { Write-Host '::warning::GameDKLatest is not set' } else { Write-Host "GameDKLatest = $env:GameDKLatest" }
+
+          $xbapp = Get-Command xbapp -ErrorAction SilentlyContinue
+          if (-not $xbapp -and $env:GameDK) {
+            $cand = Join-Path $env:GameDK 'bin\xbapp.exe'
+            if (Test-Path -LiteralPath $cand) { $xbapp = $cand }
+          }
+          if ($xbapp) { Write-Host "xbapp     = $xbapp" }
+          elseif ($env:DEPLOY_METHOD -eq 'xbapp') { $errors += 'xbapp.exe not found but deploy_method=xbapp' }
+          else { Write-Host '::warning::xbapp.exe not found (only needed for deploy_method=xbapp)' }
+
+          git lfs version
+          if ($LASTEXITCODE -ne 0) { $errors += 'git-lfs is not installed' }
+
+          foreach ($e in $errors) { Write-Host "::error::$e" }
+          if ($errors.Count -gt 0) { exit 1 }
+
+      - name: Restore DerivedDataCache (optional)
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: |
+            DerivedDataCache
+            Saved/ShaderDebugInfo
+          key: ddc-xsx-${{ runner.os }}-${{ hashFiles('Config/**', 'Platforms/XSX/Config/**', '*.uproject') }}-${{ github.sha }}
+          restore-keys: |
+            ddc-xsx-${{ runner.os }}-${{ hashFiles('Config/**', 'Platforms/XSX/Config/**', '*.uproject') }}-
+            ddc-xsx-${{ runner.os }}-
+
+      - name: Build, cook, package and deploy (XSX)
+        id: build
+        env:
+          # Secrets are only ever read from the secrets context and passed via environment,
+          # never on the command line (Scripts/BuildAndDeploy-XSX.ps1 reads these two variables).
+          DEVICE_PORTAL_USER: ${{ secrets.DEVICE_PORTAL_USER }}
+          DEVICE_PORTAL_PASSWORD: ${{ secrets.DEVICE_PORTAL_PASSWORD }}
+        run: |
+          $params = @{
+            Configuration = $env:CONFIGURATION
+            DeployMethod  = $env:DEPLOY_METHOD
+            ArchiveDir    = $env:ARCHIVE_DIR
+          }
+          if ($env:CONSOLE_IP) { $params['ConsoleIP'] = $env:CONSOLE_IP }
+          & "$env:GITHUB_WORKSPACE\Scripts\BuildAndDeploy-XSX.ps1" @params
+          exit $LASTEXITCODE
+
+      - name: Collect package metadata (listing + sha256, not the package itself)
+        if: always()
+        run: |
+          New-Item -ItemType Directory -Force -Path $env:METADATA_DIR | Out-Null
+          $arch = $env:ARCHIVE_DIR
+          $ext = '.xvc', '.msixvc', '.msix', '.msixbundle'
+          $pk = @()
+          if (Test-Path -LiteralPath $arch) {
+            $pk = @(Get-ChildItem -LiteralPath $arch -Recurse -File | Where-Object { $ext -contains $_.Extension.ToLowerInvariant() })
+          }
+          $listing = foreach ($f in $pk) {
+            [pscustomobject]@{
+              path   = $f.FullName.Substring($arch.Length).TrimStart('\')
+              bytes  = $f.Length
+              sha256 = (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            }
+          }
+          $listing | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath (Join-Path $env:METADATA_DIR 'package-listing.json') -Encoding utf8
+          ($listing | ForEach-Object { '{0}  {1}' -f $_.sha256, $_.path }) | Set-Content -LiteralPath (Join-Path $env:METADATA_DIR 'sha256-manifest.txt') -Encoding utf8
+          ($listing | ForEach-Object { '{0,15:N0}  {1}' -f $_.bytes, $_.path }) | Set-Content -LiteralPath (Join-Path $env:METADATA_DIR 'package-listing.txt') -Encoding utf8
+          Write-Host "Packages found: $($pk.Count)"
+
+          foreach ($src in @((Join-Path $arch 'build-summary.json'), 'Saved\Logs\build-summary.dryrun.json', 'Build\XSX\MicrosoftGame.config')) {
+            if (Test-Path -LiteralPath $src) { Copy-Item -LiteralPath $src -Destination $env:METADATA_DIR -Force }
+          }
+
+          # Preserve UAT logs (they live under the engine, outside the workspace).
+          if ($env:UE_ROOT) {
+            $uatLogs = Join-Path $env:UE_ROOT 'Engine\Programs\AutomationTool\Saved\Logs'
+            if (Test-Path -LiteralPath $uatLogs) {
+              $dst = Join-Path $env:GITHUB_WORKSPACE 'Saved\Logs\UAT'
+              New-Item -ItemType Directory -Force -Path $dst | Out-Null
+              Copy-Item -Path (Join-Path $uatLogs '*.txt') -Destination $dst -Force -ErrorAction SilentlyContinue
+            }
+          }
+
+      - name: Upload build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xsx-logs-${{ inputs.configuration || 'Development' }}-${{ github.run_number }}
+          path: Saved/Logs/**
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload build summary, MicrosoftGame.config and package metadata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xsx-metadata-${{ inputs.configuration || 'Development' }}-${{ github.run_number }}
+          path: Saved/PackageMetadata/**
+          if-no-files-found: warn
+          retention-days: 30

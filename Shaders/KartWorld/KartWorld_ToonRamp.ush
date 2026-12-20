@@ -1,0 +1,155 @@
+// =============================================================================
+// KartWorld_ToonRamp.ush
+// Stylized 3-Band Cel-Shading Ramp, Rim Light & Crisp Cartoon Specular
+// Target: Unreal Engine 5.4/5.5 (Retail Xbox Series X — 4K @ 60 FPS, 4P Split-Screen)
+// Design: Zero Lumen / Zero Ray-Tracing dependency. Pure analytic directional
+//         shading suitable for Custom Material Expressions or Shading Models.
+// =============================================================================
+
+#ifndef KARTWORLD_TOON_RAMP_USH
+#define KARTWORLD_TOON_RAMP_USH
+
+// Smooth 3-band cel-shaded diffuse factor:
+//   Band 0 (Shadow)   : 0.0
+//   Band 1 (Midtone)  : 0.52
+//   Band 2 (Highlight): 1.0
+float KW_ComputeToonBand(
+    float NdotL,
+    float ShadowThreshold,
+    float MidThreshold,
+    float BandSoftness)
+{
+    float s = max(BandSoftness, 0.002f);
+    float bandMid = smoothstep(ShadowThreshold - s, ShadowThreshold + s, NdotL);
+    float bandLit = smoothstep(MidThreshold - s, MidThreshold + s, NdotL);
+    return saturate(bandMid * 0.52f + bandLit * 0.48f);
+}
+
+// Stylized color-shifted cel diffuse: shadows shift gently toward a cool
+// ambient tint so characters and karts stay vibrant in 4-player split-screen.
+float3 KW_ComputeToonDiffuse(
+    float3 BaseColor,
+    float3 ShadowTint,
+    float NdotL,
+    float ShadowThreshold,
+    float MidThreshold,
+    float BandSoftness,
+    float AmbientFloor)
+{
+    float band = KW_ComputeToonBand(NdotL, ShadowThreshold, MidThreshold, BandSoftness);
+    float3 shadowCol = BaseColor * ShadowTint * max(AmbientFloor, 0.25f);
+    float3 litCol = BaseColor;
+    return lerp(shadowCol, litCol, band);
+}
+
+// View-aligned Fresnel rim highlight modulated by sun direction wrap.
+// Enhances silhouette readability across Canada snow, Scotland mist, and Brazil sun.
+float3 KW_ComputeStylizedRim(
+    float3 NormalWS,
+    float3 ViewDirWS,
+    float3 LightDirWS,
+    float3 RimColor,
+    float RimPower,
+    float RimThreshold,
+    float RimSoftness,
+    float RimIntensity)
+{
+    float3 N = normalize(NormalWS);
+    float3 V = normalize(ViewDirWS);
+    float3 L = normalize(LightDirWS);
+
+    float ndotv = saturate(dot(N, V));
+    float fresnel = pow(1.0f - ndotv, max(RimPower, 0.5f));
+    float lightWrap = saturate(dot(N, L) * 0.5f + 0.5f);
+
+    float s = max(RimSoftness, 0.005f);
+    float rimMask = smoothstep(RimThreshold - s, RimThreshold + s, fresnel * lightWrap);
+    return RimColor * (rimMask * RimIntensity);
+}
+
+// Hard-edged cartoon Blinn-Phong specular glint for chrome, brass, ice, and syrup.
+float3 KW_ComputeToonSpecular(
+    float3 NormalWS,
+    float3 ViewDirWS,
+    float3 LightDirWS,
+    float3 SpecColor,
+    float Roughness,
+    float SpecStep,
+    float SpecSoftness,
+    float SpecIntensity)
+{
+    float3 N = normalize(NormalWS);
+    float3 V = normalize(ViewDirWS);
+    float3 L = normalize(LightDirWS);
+    float3 lv = L + V;
+    float3 H = lv * rsqrt(max(dot(lv, lv), 1e-6f));
+
+    float gloss = lerp(96.0f, 8.0f, saturate(Roughness));
+    float ndoth = saturate(dot(N, H));
+    float specRaw = pow(ndoth, gloss);
+
+    float s = max(SpecSoftness, 0.005f);
+    float specBand = smoothstep(SpecStep - s, SpecStep + s, specRaw);
+    float lightGate = smoothstep(-0.05f, 0.10f, dot(N, L));
+    return SpecColor * (specBand * lightGate * SpecIntensity);
+}
+
+// Unified entry point for M_KW_ToonMaster Custom HLSL node.
+float3 KW_EvaluateToonShading(
+    float3 BaseColor,
+    float3 ShadowTint,
+    float3 NormalWS,
+    float3 ViewDirWS,
+    float3 LightDirWS,
+    float3 LightColor,
+    float Roughness,
+    float Metallic,
+    float ShadowThreshold,
+    float MidThreshold,
+    float BandSoftness,
+    float RimIntensity,
+    float3 RimColor,
+    float SplitScreenLumaBoost)
+{
+    float3 N = normalize(NormalWS);
+    float3 L = normalize(LightDirWS);
+    float NdotL = dot(N, L);
+
+    float3 diffuse = KW_ComputeToonDiffuse(
+        BaseColor,
+        ShadowTint,
+        NdotL,
+        ShadowThreshold,
+        MidThreshold,
+        BandSoftness,
+        0.38f);
+
+    float3 specTint = lerp(float3(1.0f, 1.0f, 1.0f), BaseColor, saturate(Metallic));
+    float specStrength = lerp(0.35f, 0.95f, saturate(Metallic)) * (1.0f - saturate(Roughness) * 0.75f);
+
+    float3 specular = KW_ComputeToonSpecular(
+        N,
+        ViewDirWS,
+        L,
+        specTint,
+        Roughness,
+        0.48f,
+        0.04f,
+        specStrength);
+
+    float3 rim = KW_ComputeStylizedRim(
+        N,
+        ViewDirWS,
+        L,
+        RimColor,
+        3.2f,
+        0.42f,
+        0.06f,
+        RimIntensity);
+
+    float3 shaded = (diffuse + specular) * LightColor + rim;
+    // Slight readability lift when running in 2P/4P split-screen quadrants
+    return shaded * (1.0f + saturate(SplitScreenLumaBoost) * 0.12f);
+}
+
+#endif // KARTWORLD_TOON_RAMP_USH

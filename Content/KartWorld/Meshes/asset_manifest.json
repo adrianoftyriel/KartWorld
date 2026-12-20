@@ -1,0 +1,4923 @@
+{
+  "schema_version": "1.0.0",
+  "project": "KartWorld",
+  "generator_mode": "standalone",
+  "coordinate_system": {
+    "fbx": "UE5 centimeters, +Z Up, -Y Forward (maps to UE5 +X Forward)",
+    "glb": "glTF 2.0 meters, +Y Up, right-handed"
+  },
+  "canonical_sockets": {
+    "Karts": [
+      "SOCKET_Wheel_FL",
+      "SOCKET_Wheel_FR",
+      "SOCKET_Wheel_RL",
+      "SOCKET_Wheel_RR",
+      "SOCKET_RiderSeat",
+      "SOCKET_Exhaust_L",
+      "SOCKET_Exhaust_R",
+      "SOCKET_ItemMount"
+    ],
+    "Mounts": [
+      "SOCKET_Wheel_FL",
+      "SOCKET_Wheel_FR",
+      "SOCKET_Wheel_RL",
+      "SOCKET_Wheel_RR",
+      "SOCKET_RiderSeat",
+      "SOCKET_Saddle",
+      "SOCKET_Head",
+      "SOCKET_Exhaust_L",
+      "SOCKET_Exhaust_R",
+      "SOCKET_ItemMount"
+    ],
+    "Characters": [
+      "SOCKET_Attach_Root",
+      "SOCKET_Head",
+      "SOCKET_Hand_L",
+      "SOCKET_Hand_R"
+    ],
+    "Items": [
+      "SOCKET_ItemOrigin",
+      "SOCKET_VFX_Core"
+    ],
+    "Tracks": [
+      "SOCKET_SplineStart",
+      "SOCKET_SplineEnd"
+    ]
+  },
+  "total_assets": 48,
+  "counts_by_category": {
+    "Karts": 6,
+    "Mounts": 5,
+    "Characters": 9,
+    "Items": 10,
+    "Tracks": 18
+  },
+  "assets": [
+    {
+      "name": "SK_Kart_MiningCart",
+      "category": "Karts",
+      "theme": "Canada",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Karts/SK_Kart_MiningCart.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Karts/SK_Kart_MiningCart.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Karts/SK_Kart_MiningCart.SK_Kart_MiningCart",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 4420,
+        "LOD1": 2284,
+        "LOD2": 1108
+      },
+      "materials": [
+        "M_IronBody",
+        "M_WoodPlank",
+        "M_BrassTrim",
+        "M_GoldOre",
+        "M_LampGlow",
+        "M_Tire",
+        "M_Rim",
+        "M_Seat"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_Wheel_FL",
+          "location_cm": [
+            -75.0,
+            -68.0,
+            31.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_FR",
+          "location_cm": [
+            75.0,
+            -68.0,
+            31.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RL",
+          "location_cm": [
+            -75.0,
+            68.0,
+            31.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RR",
+          "location_cm": [
+            75.0,
+            68.0,
+            31.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_RiderSeat",
+          "location_cm": [
+            0.0,
+            4.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Exhaust_L",
+          "location_cm": [
+            -47.0,
+            105.0,
+            118.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Exhaust_R",
+          "location_cm": [
+            47.0,
+            105.0,
+            118.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_ItemMount",
+          "location_cm": [
+            0.0,
+            124.0,
+            60.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -89.25,
+          -123.0,
+          -3.0
+        ],
+        "max": [
+          89.25,
+          114.74,
+          122.59
+        ],
+        "size": [
+          178.5,
+          237.74,
+          125.59
+        ]
+      },
+      "fbx_bytes": 853439,
+      "glb_bytes": 273544
+    },
+    {
+      "name": "SK_Kart_LogFlume",
+      "category": "Karts",
+      "theme": "Canada",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Karts/SK_Kart_LogFlume.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Karts/SK_Kart_LogFlume.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Karts/SK_Kart_LogFlume.SK_Kart_LogFlume",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 3848,
+        "LOD1": 1988,
+        "LOD2": 952
+      },
+      "materials": [
+        "M_CedarBark",
+        "M_CedarInner",
+        "M_BrassBand",
+        "M_LeafGreen",
+        "M_WaterGlow",
+        "M_Tire",
+        "M_WoodRim",
+        "M_Seat"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_Wheel_FL",
+          "location_cm": [
+            -75.0,
+            -66.0,
+            29.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_FR",
+          "location_cm": [
+            75.0,
+            -66.0,
+            29.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RL",
+          "location_cm": [
+            -75.0,
+            66.0,
+            29.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RR",
+          "location_cm": [
+            75.0,
+            66.0,
+            29.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_RiderSeat",
+          "location_cm": [
+            0.0,
+            6.0,
+            60.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Exhaust_L",
+          "location_cm": [
+            -42.0,
+            124.0,
+            50.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Exhaust_R",
+          "location_cm": [
+            42.0,
+            124.0,
+            50.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_ItemMount",
+          "location_cm": [
+            0.0,
+            142.0,
+            58.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -88.72,
+          -142.0,
+          -2.94
+        ],
+        "max": [
+          102.55,
+          141.0,
+          103.5
+        ],
+        "size": [
+          191.27,
+          283.0,
+          106.44
+        ]
+      },
+      "fbx_bytes": 745018,
+      "glb_bytes": 230692
+    },
+    {
+      "name": "SK_Kart_BagpipeRocket",
+      "category": "Karts",
+      "theme": "Scotland",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Karts/SK_Kart_BagpipeRocket.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Karts/SK_Kart_BagpipeRocket.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Karts/SK_Kart_BagpipeRocket.SK_Kart_BagpipeRocket",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 4896,
+        "LOD1": 2544,
+        "LOD2": 1234
+      },
+      "materials": [
+        "M_TartanRed",
+        "M_TartanGreen",
+        "M_DarkWood",
+        "M_BrassBell",
+        "M_RocketFlame",
+        "M_Tire",
+        "M_Rim",
+        "M_Seat"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_Wheel_FL",
+          "location_cm": [
+            -76.0,
+            -68.0,
+            31.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_FR",
+          "location_cm": [
+            76.0,
+            -68.0,
+            31.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RL",
+          "location_cm": [
+            -76.0,
+            68.0,
+            31.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RR",
+          "location_cm": [
+            76.0,
+            68.0,
+            31.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_RiderSeat",
+          "location_cm": [
+            0.0,
+            2.0,
+            70.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Exhaust_L",
+          "location_cm": [
+            -38.0,
+            122.0,
+            142.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Exhaust_R",
+          "location_cm": [
+            38.0,
+            122.0,
+            142.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_ItemMount",
+          "location_cm": [
+            0.0,
+            132.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -91.78,
+          -136.6,
+          -3.8
+        ],
+        "max": [
+          91.78,
+          147.59,
+          190.2
+        ],
+        "size": [
+          183.56,
+          284.19,
+          194.0
+        ]
+      },
+      "fbx_bytes": 972244,
+      "glb_bytes": 286032
+    },
+    {
+      "name": "SK_Kart_ArgyleBuggy",
+      "category": "Karts",
+      "theme": "Scotland",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Karts/SK_Kart_ArgyleBuggy.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Karts/SK_Kart_ArgyleBuggy.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Karts/SK_Kart_ArgyleBuggy.SK_Kart_ArgyleBuggy",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 3848,
+        "LOD1": 1998,
+        "LOD2": 940
+      },
+      "materials": [
+        "M_ArgyleNavy",
+        "M_ArgyleGold",
+        "M_ArgylePurple",
+        "M_RollCage",
+        "M_Tire",
+        "M_Rim",
+        "M_Seat",
+        "M_Headlight"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_Wheel_FL",
+          "location_cm": [
+            -80.0,
+            -72.0,
+            32.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_FR",
+          "location_cm": [
+            80.0,
+            -72.0,
+            32.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RL",
+          "location_cm": [
+            -80.0,
+            72.0,
+            32.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RR",
+          "location_cm": [
+            80.0,
+            72.0,
+            32.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_RiderSeat",
+          "location_cm": [
+            0.0,
+            8.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Exhaust_L",
+          "location_cm": [
+            -33.0,
+            124.0,
+            48.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Exhaust_R",
+          "location_cm": [
+            33.0,
+            124.0,
+            48.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_ItemMount",
+          "location_cm": [
+            0.0,
+            132.0,
+            52.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -96.84,
+          -119.5,
+          -3.76
+        ],
+        "max": [
+          96.84,
+          125.87,
+          115.4
+        ],
+        "size": [
+          193.68,
+          245.37,
+          119.16
+        ]
+      },
+      "fbx_bytes": 738619,
+      "glb_bytes": 246388
+    },
+    {
+      "name": "SK_Kart_SoccerTurbo",
+      "category": "Karts",
+      "theme": "Brazil",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Karts/SK_Kart_SoccerTurbo.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Karts/SK_Kart_SoccerTurbo.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Karts/SK_Kart_SoccerTurbo.SK_Kart_SoccerTurbo",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 3956,
+        "LOD1": 2052,
+        "LOD2": 992
+      },
+      "materials": [
+        "M_BallWhite",
+        "M_BallBlack",
+        "M_BrazilGreen",
+        "M_BrazilYellow",
+        "M_TurboGlow",
+        "M_Chrome",
+        "M_Tire",
+        "M_Seat"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_Wheel_FL",
+          "location_cm": [
+            -78.0,
+            -68.0,
+            30.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_FR",
+          "location_cm": [
+            78.0,
+            -68.0,
+            30.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RL",
+          "location_cm": [
+            -78.0,
+            68.0,
+            30.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RR",
+          "location_cm": [
+            78.0,
+            68.0,
+            30.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_RiderSeat",
+          "location_cm": [
+            0.0,
+            10.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Exhaust_L",
+          "location_cm": [
+            -44.0,
+            122.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Exhaust_R",
+          "location_cm": [
+            44.0,
+            122.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_ItemMount",
+          "location_cm": [
+            0.0,
+            134.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -94.84,
+          -124.0,
+          -4.12
+        ],
+        "max": [
+          94.84,
+          129.41,
+          103.67
+        ],
+        "size": [
+          189.68,
+          253.41,
+          107.79
+        ]
+      },
+      "fbx_bytes": 768819,
+      "glb_bytes": 234548
+    },
+    {
+      "name": "SK_Kart_CocoBuggy",
+      "category": "Karts",
+      "theme": "Brazil",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Karts/SK_Kart_CocoBuggy.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Karts/SK_Kart_CocoBuggy.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Karts/SK_Kart_CocoBuggy.SK_Kart_CocoBuggy",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 4400,
+        "LOD1": 2300,
+        "LOD2": 1106
+      },
+      "materials": [
+        "M_CocoShell",
+        "M_CocoMeat",
+        "M_Bamboo",
+        "M_Chrome",
+        "M_SurfTeal",
+        "M_SurfCoral",
+        "M_Tire",
+        "M_Seat"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_Wheel_FL",
+          "location_cm": [
+            -80.0,
+            -70.0,
+            33.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_FR",
+          "location_cm": [
+            80.0,
+            -70.0,
+            33.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RL",
+          "location_cm": [
+            -80.0,
+            72.0,
+            33.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RR",
+          "location_cm": [
+            80.0,
+            72.0,
+            33.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_RiderSeat",
+          "location_cm": [
+            0.0,
+            14.0,
+            60.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Exhaust_L",
+          "location_cm": [
+            -38.0,
+            122.0,
+            62.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Exhaust_R",
+          "location_cm": [
+            38.0,
+            122.0,
+            62.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_ItemMount",
+          "location_cm": [
+            0.0,
+            132.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -97.9,
+          -109.0,
+          -4.26
+        ],
+        "max": [
+          97.9,
+          124.77,
+          120.18
+        ],
+        "size": [
+          195.8,
+          233.77,
+          124.44
+        ]
+      },
+      "fbx_bytes": 856808,
+      "glb_bytes": 273812
+    },
+    {
+      "name": "SK_Mount_Moose",
+      "category": "Mounts",
+      "theme": "Canada",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Mounts/SK_Mount_Moose.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Mounts/SK_Mount_Moose.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Mounts/SK_Mount_Moose.SK_Mount_Moose",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 2388,
+        "LOD1": 1222,
+        "LOD2": 582
+      },
+      "materials": [
+        "M_MooseFur",
+        "M_MooseSnout",
+        "M_Antler",
+        "M_Hoof",
+        "M_SaddleRed",
+        "M_Brass",
+        "M_EyeWhite",
+        "M_EyePupil"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_Wheel_FL",
+          "location_cm": [
+            -36.0,
+            -52.0,
+            8.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_FR",
+          "location_cm": [
+            36.0,
+            -52.0,
+            8.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RL",
+          "location_cm": [
+            -36.0,
+            54.0,
+            8.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RR",
+          "location_cm": [
+            36.0,
+            54.0,
+            8.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Saddle",
+          "location_cm": [
+            0.0,
+            6.0,
+            156.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Spine"
+        },
+        {
+          "name": "SOCKET_RiderSeat",
+          "location_cm": [
+            0.0,
+            6.0,
+            164.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Spine"
+        },
+        {
+          "name": "SOCKET_Head",
+          "location_cm": [
+            0.0,
+            -112.0,
+            166.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Head"
+        },
+        {
+          "name": "SOCKET_Exhaust_L",
+          "location_cm": [
+            -28.8,
+            79.0,
+            25.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Exhaust_R",
+          "location_cm": [
+            28.8,
+            79.0,
+            25.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_ItemMount",
+          "location_cm": [
+            0.0,
+            109.0,
+            141.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [
+        "Root",
+        "Pelvis",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "Tail",
+        "Leg_FL_Upper",
+        "Leg_FL_Lower",
+        "Leg_FR_Upper",
+        "Leg_FR_Lower",
+        "Leg_RL_Upper",
+        "Leg_RL_Lower",
+        "Leg_RR_Upper",
+        "Leg_RR_Lower",
+        "Antler_L",
+        "Antler_R"
+      ],
+      "bounds_cm": {
+        "min": [
+          -94.71,
+          -162.81,
+          0.0
+        ],
+        "max": [
+          94.71,
+          92.55,
+          251.79
+        ],
+        "size": [
+          189.42,
+          255.36,
+          251.79
+        ]
+      },
+      "fbx_bytes": 481233,
+      "glb_bytes": 152988
+    },
+    {
+      "name": "SK_Mount_GrizzlyBear",
+      "category": "Mounts",
+      "theme": "Canada",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Mounts/SK_Mount_GrizzlyBear.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Mounts/SK_Mount_GrizzlyBear.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Mounts/SK_Mount_GrizzlyBear.SK_Mount_GrizzlyBear",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 2664,
+        "LOD1": 1376,
+        "LOD2": 652
+      },
+      "materials": [
+        "M_BearFur",
+        "M_BearSnout",
+        "M_Claw",
+        "M_PlaidRed",
+        "M_Leather",
+        "M_EyeWhite",
+        "M_EyePupil"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_Wheel_FL",
+          "location_cm": [
+            -44.0,
+            -50.0,
+            8.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_FR",
+          "location_cm": [
+            44.0,
+            -50.0,
+            8.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RL",
+          "location_cm": [
+            -44.0,
+            56.0,
+            8.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RR",
+          "location_cm": [
+            44.0,
+            56.0,
+            8.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Saddle",
+          "location_cm": [
+            0.0,
+            8.0,
+            148.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Spine"
+        },
+        {
+          "name": "SOCKET_RiderSeat",
+          "location_cm": [
+            0.0,
+            8.0,
+            156.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Spine"
+        },
+        {
+          "name": "SOCKET_Head",
+          "location_cm": [
+            0.0,
+            -104.0,
+            132.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Head"
+        },
+        {
+          "name": "SOCKET_Exhaust_L",
+          "location_cm": [
+            -35.2,
+            81.0,
+            25.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Exhaust_R",
+          "location_cm": [
+            35.2,
+            81.0,
+            25.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_ItemMount",
+          "location_cm": [
+            0.0,
+            111.0,
+            133.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [
+        "Root",
+        "Pelvis",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "Tail",
+        "Leg_FL_Upper",
+        "Leg_FL_Lower",
+        "Leg_FR_Upper",
+        "Leg_FR_Lower",
+        "Leg_RL_Upper",
+        "Leg_RL_Lower",
+        "Leg_RR_Upper",
+        "Leg_RR_Lower"
+      ],
+      "bounds_cm": {
+        "min": [
+          -68.0,
+          -150.42,
+          -0.44
+        ],
+        "max": [
+          68.0,
+          104.36,
+          163.0
+        ],
+        "size": [
+          136.0,
+          254.78,
+          163.44
+        ]
+      },
+      "fbx_bytes": 530686,
+      "glb_bytes": 164424
+    },
+    {
+      "name": "SK_Mount_ScottishSheep",
+      "category": "Mounts",
+      "theme": "Scotland",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Mounts/SK_Mount_ScottishSheep.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Mounts/SK_Mount_ScottishSheep.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Mounts/SK_Mount_ScottishSheep.SK_Mount_ScottishSheep",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 3016,
+        "LOD1": 1568,
+        "LOD2": 744
+      },
+      "materials": [
+        "M_Wool",
+        "M_Blackface",
+        "M_Horn",
+        "M_TartanRed",
+        "M_BrassBell",
+        "M_EyeWhite",
+        "M_EyePupil"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_Wheel_FL",
+          "location_cm": [
+            -32.0,
+            -44.0,
+            8.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_FR",
+          "location_cm": [
+            32.0,
+            -44.0,
+            8.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RL",
+          "location_cm": [
+            -32.0,
+            44.0,
+            8.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RR",
+          "location_cm": [
+            32.0,
+            44.0,
+            8.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Saddle",
+          "location_cm": [
+            0.0,
+            4.0,
+            130.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Spine"
+        },
+        {
+          "name": "SOCKET_RiderSeat",
+          "location_cm": [
+            0.0,
+            4.0,
+            138.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Spine"
+        },
+        {
+          "name": "SOCKET_Head",
+          "location_cm": [
+            0.0,
+            -92.0,
+            118.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Head"
+        },
+        {
+          "name": "SOCKET_Exhaust_L",
+          "location_cm": [
+            -25.6,
+            69.0,
+            25.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Exhaust_R",
+          "location_cm": [
+            25.6,
+            69.0,
+            25.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_ItemMount",
+          "location_cm": [
+            0.0,
+            99.0,
+            115.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [
+        "Root",
+        "Pelvis",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "Tail",
+        "Leg_FL_Upper",
+        "Leg_FL_Lower",
+        "Leg_FR_Upper",
+        "Leg_FR_Lower",
+        "Leg_RL_Upper",
+        "Leg_RL_Lower",
+        "Leg_RR_Upper",
+        "Leg_RR_Lower"
+      ],
+      "bounds_cm": {
+        "min": [
+          -74.0,
+          -123.43,
+          0.0
+        ],
+        "max": [
+          74.0,
+          96.0,
+          145.0
+        ],
+        "size": [
+          148.0,
+          219.43,
+          145.0
+        ]
+      },
+      "fbx_bytes": 589504,
+      "glb_bytes": 173672
+    },
+    {
+      "name": "SK_Mount_Toucan",
+      "category": "Mounts",
+      "theme": "Brazil",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Mounts/SK_Mount_Toucan.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Mounts/SK_Mount_Toucan.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Mounts/SK_Mount_Toucan.SK_Mount_Toucan",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 2552,
+        "LOD1": 1318,
+        "LOD2": 634
+      },
+      "materials": [
+        "M_BlackPlumage",
+        "M_YellowBib",
+        "M_BeakOrange",
+        "M_BeakRed",
+        "M_WingTeal",
+        "M_WingMagenta",
+        "M_SaddleGold",
+        "M_EyeWhite",
+        "M_EyePupil"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_Wheel_FL",
+          "location_cm": [
+            -34.0,
+            -35.0,
+            8.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_FR",
+          "location_cm": [
+            34.0,
+            -35.0,
+            8.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RL",
+          "location_cm": [
+            -34.0,
+            40.0,
+            8.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RR",
+          "location_cm": [
+            34.0,
+            40.0,
+            8.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Saddle",
+          "location_cm": [
+            0.0,
+            8.0,
+            138.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Spine"
+        },
+        {
+          "name": "SOCKET_RiderSeat",
+          "location_cm": [
+            0.0,
+            8.0,
+            146.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Spine"
+        },
+        {
+          "name": "SOCKET_Head",
+          "location_cm": [
+            0.0,
+            -68.0,
+            156.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Head"
+        },
+        {
+          "name": "SOCKET_Exhaust_L",
+          "location_cm": [
+            -27.2,
+            65.0,
+            25.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Exhaust_R",
+          "location_cm": [
+            27.2,
+            65.0,
+            25.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_ItemMount",
+          "location_cm": [
+            0.0,
+            95.0,
+            123.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [
+        "Root",
+        "Pelvis",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "Wing_L",
+        "Wing_R",
+        "Leg_L",
+        "Leg_R",
+        "Tail"
+      ],
+      "bounds_cm": {
+        "min": [
+          -119.4,
+          -185.8,
+          2.0
+        ],
+        "max": [
+          119.4,
+          126.54,
+          160.5
+        ],
+        "size": [
+          238.81,
+          312.34,
+          158.5
+        ]
+      },
+      "fbx_bytes": 514169,
+      "glb_bytes": 156368
+    },
+    {
+      "name": "SK_Mount_Capybara",
+      "category": "Mounts",
+      "theme": "Brazil",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Mounts/SK_Mount_Capybara.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Mounts/SK_Mount_Capybara.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Mounts/SK_Mount_Capybara.SK_Mount_Capybara",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 1728,
+        "LOD1": 900,
+        "LOD2": 430
+      },
+      "materials": [
+        "M_CapyFur",
+        "M_CapyDark",
+        "M_Tangerine",
+        "M_LeafGreen",
+        "M_SaddleTeal",
+        "M_SaddleYellow",
+        "M_EyeWhite",
+        "M_EyePupil"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_Wheel_FL",
+          "location_cm": [
+            -36.0,
+            -46.0,
+            8.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_FR",
+          "location_cm": [
+            36.0,
+            -46.0,
+            8.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RL",
+          "location_cm": [
+            -36.0,
+            54.0,
+            8.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Wheel_RR",
+          "location_cm": [
+            36.0,
+            54.0,
+            8.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Saddle",
+          "location_cm": [
+            0.0,
+            10.0,
+            124.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Spine"
+        },
+        {
+          "name": "SOCKET_RiderSeat",
+          "location_cm": [
+            0.0,
+            10.0,
+            132.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Spine"
+        },
+        {
+          "name": "SOCKET_Head",
+          "location_cm": [
+            0.0,
+            -94.0,
+            122.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Head"
+        },
+        {
+          "name": "SOCKET_Exhaust_L",
+          "location_cm": [
+            -28.8,
+            79.0,
+            25.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_Exhaust_R",
+          "location_cm": [
+            28.8,
+            79.0,
+            25.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_ItemMount",
+          "location_cm": [
+            0.0,
+            109.0,
+            109.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [
+        "Root",
+        "Pelvis",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "Tail",
+        "Leg_FL_Upper",
+        "Leg_FL_Lower",
+        "Leg_FR_Upper",
+        "Leg_FR_Lower",
+        "Leg_RL_Upper",
+        "Leg_RL_Lower",
+        "Leg_RR_Upper",
+        "Leg_RR_Lower"
+      ],
+      "bounds_cm": {
+        "min": [
+          -54.52,
+          -135.0,
+          0.5
+        ],
+        "max": [
+          54.52,
+          93.84,
+          139.23
+        ],
+        "size": [
+          109.04,
+          228.84,
+          138.73
+        ]
+      },
+      "fbx_bytes": 346499,
+      "glb_bytes": 113576
+    },
+    {
+      "name": "SK_Char_Mountie",
+      "category": "Characters",
+      "theme": "Canada",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Characters/SK_Char_Mountie.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Characters/SK_Char_Mountie.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Characters/SK_Char_Mountie.SK_Char_Mountie",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 1964,
+        "LOD1": 1020,
+        "LOD2": 502
+      },
+      "materials": [
+        "M_ScarletTunic",
+        "M_Breeches",
+        "M_Skin",
+        "M_Leather",
+        "M_Gold",
+        "M_Stetson",
+        "M_Mustache",
+        "M_EyeWhite",
+        "M_EyePupil"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_Attach_Root",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Root"
+        },
+        {
+          "name": "SOCKET_Head",
+          "location_cm": [
+            0.0,
+            0.0,
+            108.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Head"
+        },
+        {
+          "name": "SOCKET_Hand_L",
+          "location_cm": [
+            -16.0,
+            -44.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Hand_L"
+        },
+        {
+          "name": "SOCKET_Hand_R",
+          "location_cm": [
+            16.0,
+            -44.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Hand_R"
+        }
+      ],
+      "bones": [
+        "Root",
+        "Pelvis",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "UpperArm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Thigh_L",
+        "Calf_L",
+        "UpperArm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Thigh_R",
+        "Calf_R"
+      ],
+      "bounds_cm": {
+        "min": [
+          -38.0,
+          -51.5,
+          -17.48
+        ],
+        "max": [
+          38.0,
+          35.42,
+          136.0
+        ],
+        "size": [
+          76.0,
+          86.92,
+          153.48
+        ]
+      },
+      "fbx_bytes": 389551,
+      "glb_bytes": 127772
+    },
+    {
+      "name": "SK_Char_Lumberjack",
+      "category": "Characters",
+      "theme": "Canada",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Characters/SK_Char_Lumberjack.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Characters/SK_Char_Lumberjack.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Characters/SK_Char_Lumberjack.SK_Char_Lumberjack",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 2192,
+        "LOD1": 1140,
+        "LOD2": 554
+      },
+      "materials": [
+        "M_FlannelRed",
+        "M_FlannelBlack",
+        "M_Denim",
+        "M_Skin",
+        "M_Beard",
+        "M_Boot",
+        "M_Steel",
+        "M_Cedar",
+        "M_EyeWhite",
+        "M_EyePupil"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_Attach_Root",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Root"
+        },
+        {
+          "name": "SOCKET_Head",
+          "location_cm": [
+            0.0,
+            0.0,
+            108.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Head"
+        },
+        {
+          "name": "SOCKET_Hand_L",
+          "location_cm": [
+            -16.0,
+            -44.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Hand_L"
+        },
+        {
+          "name": "SOCKET_Hand_R",
+          "location_cm": [
+            16.0,
+            -44.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Hand_R"
+        }
+      ],
+      "bones": [
+        "Root",
+        "Pelvis",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "UpperArm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Thigh_L",
+        "Calf_L",
+        "UpperArm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Thigh_R",
+        "Calf_R"
+      ],
+      "bounds_cm": {
+        "min": [
+          -35.37,
+          -51.5,
+          -17.48
+        ],
+        "max": [
+          35.37,
+          26.5,
+          136.5
+        ],
+        "size": [
+          70.74,
+          78.0,
+          153.98
+        ]
+      },
+      "fbx_bytes": 439066,
+      "glb_bytes": 140944
+    },
+    {
+      "name": "SK_Char_Beaver",
+      "category": "Characters",
+      "theme": "Canada",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Characters/SK_Char_Beaver.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Characters/SK_Char_Beaver.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Characters/SK_Char_Beaver.SK_Char_Beaver",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 2368,
+        "LOD1": 1234,
+        "LOD2": 602
+      },
+      "materials": [
+        "M_BeaverFur",
+        "M_BellyTan",
+        "M_TailDark",
+        "M_Teeth",
+        "M_CapRed",
+        "M_Nose",
+        "M_EyeWhite",
+        "M_EyePupil"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_Attach_Root",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Root"
+        },
+        {
+          "name": "SOCKET_Head",
+          "location_cm": [
+            0.0,
+            0.0,
+            108.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Head"
+        },
+        {
+          "name": "SOCKET_Hand_L",
+          "location_cm": [
+            -16.0,
+            -44.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Hand_L"
+        },
+        {
+          "name": "SOCKET_Hand_R",
+          "location_cm": [
+            16.0,
+            -44.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Hand_R"
+        }
+      ],
+      "bones": [
+        "Root",
+        "Pelvis",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "UpperArm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Thigh_L",
+        "Calf_L",
+        "UpperArm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Thigh_R",
+        "Calf_R"
+      ],
+      "bounds_cm": {
+        "min": [
+          -35.37,
+          -51.5,
+          -17.48
+        ],
+        "max": [
+          35.37,
+          69.78,
+          126.24
+        ],
+        "size": [
+          70.74,
+          121.28,
+          143.72
+        ]
+      },
+      "fbx_bytes": 476029,
+      "glb_bytes": 148800
+    },
+    {
+      "name": "SK_Char_HighlandShepherd",
+      "category": "Characters",
+      "theme": "Scotland",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Characters/SK_Char_HighlandShepherd.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Characters/SK_Char_HighlandShepherd.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Characters/SK_Char_HighlandShepherd.SK_Char_HighlandShepherd",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 2024,
+        "LOD1": 1050,
+        "LOD2": 502
+      },
+      "materials": [
+        "M_WoolSweater",
+        "M_TartanGreen",
+        "M_TartanRed",
+        "M_Skin",
+        "M_Hair",
+        "M_WoodCrook",
+        "M_Boot",
+        "M_EyeWhite",
+        "M_EyePupil"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_Attach_Root",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Root"
+        },
+        {
+          "name": "SOCKET_Head",
+          "location_cm": [
+            0.0,
+            0.0,
+            108.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Head"
+        },
+        {
+          "name": "SOCKET_Hand_L",
+          "location_cm": [
+            -16.0,
+            -44.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Hand_L"
+        },
+        {
+          "name": "SOCKET_Hand_R",
+          "location_cm": [
+            16.0,
+            -44.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Hand_R"
+        }
+      ],
+      "bones": [
+        "Root",
+        "Pelvis",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "UpperArm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Thigh_L",
+        "Calf_L",
+        "UpperArm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Thigh_R",
+        "Calf_R"
+      ],
+      "bounds_cm": {
+        "min": [
+          -35.37,
+          -51.5,
+          -17.48
+        ],
+        "max": [
+          35.37,
+          31.32,
+          132.5
+        ],
+        "size": [
+          70.74,
+          82.82,
+          149.98
+        ]
+      },
+      "fbx_bytes": 405129,
+      "glb_bytes": 131008
+    },
+    {
+      "name": "SK_Char_Bagpiper",
+      "category": "Characters",
+      "theme": "Scotland",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Characters/SK_Char_Bagpiper.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Characters/SK_Char_Bagpiper.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Characters/SK_Char_Bagpiper.SK_Char_Bagpiper",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 2180,
+        "LOD1": 1132,
+        "LOD2": 556
+      },
+      "materials": [
+        "M_Doublet",
+        "M_TartanRed",
+        "M_Silver",
+        "M_Skin",
+        "M_RosyCheek",
+        "M_Feather",
+        "M_Sporran",
+        "M_EyeWhite",
+        "M_EyePupil"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_Attach_Root",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Root"
+        },
+        {
+          "name": "SOCKET_Head",
+          "location_cm": [
+            0.0,
+            0.0,
+            108.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Head"
+        },
+        {
+          "name": "SOCKET_Hand_L",
+          "location_cm": [
+            -16.0,
+            -44.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Hand_L"
+        },
+        {
+          "name": "SOCKET_Hand_R",
+          "location_cm": [
+            16.0,
+            -44.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Hand_R"
+        }
+      ],
+      "bones": [
+        "Root",
+        "Pelvis",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "UpperArm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Thigh_L",
+        "Calf_L",
+        "UpperArm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Thigh_R",
+        "Calf_R"
+      ],
+      "bounds_cm": {
+        "min": [
+          -35.37,
+          -51.5,
+          -17.48
+        ],
+        "max": [
+          35.37,
+          28.27,
+          148.0
+        ],
+        "size": [
+          70.74,
+          79.77,
+          165.48
+        ]
+      },
+      "fbx_bytes": 438588,
+      "glb_bytes": 139140
+    },
+    {
+      "name": "SK_Char_ThistleKnight",
+      "category": "Characters",
+      "theme": "Scotland",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Characters/SK_Char_ThistleKnight.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Characters/SK_Char_ThistleKnight.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Characters/SK_Char_ThistleKnight.SK_Char_ThistleKnight",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 1648,
+        "LOD1": 864,
+        "LOD2": 418
+      },
+      "materials": [
+        "M_SteelPlate",
+        "M_DarkVisor",
+        "M_AngryGlow",
+        "M_ThistlePurple",
+        "M_ThistleGreen",
+        "M_ArgyleGold"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_Attach_Root",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Root"
+        },
+        {
+          "name": "SOCKET_Head",
+          "location_cm": [
+            0.0,
+            0.0,
+            108.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Head"
+        },
+        {
+          "name": "SOCKET_Hand_L",
+          "location_cm": [
+            -16.0,
+            -44.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Hand_L"
+        },
+        {
+          "name": "SOCKET_Hand_R",
+          "location_cm": [
+            16.0,
+            -44.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Hand_R"
+        }
+      ],
+      "bones": [
+        "Root",
+        "Pelvis",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "UpperArm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Thigh_L",
+        "Calf_L",
+        "UpperArm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Thigh_R",
+        "Calf_R"
+      ],
+      "bounds_cm": {
+        "min": [
+          -45.6,
+          -51.5,
+          -17.48
+        ],
+        "max": [
+          45.6,
+          23.5,
+          151.0
+        ],
+        "size": [
+          91.2,
+          75.0,
+          168.48
+        ]
+      },
+      "fbx_bytes": 328671,
+      "glb_bytes": 105568
+    },
+    {
+      "name": "SK_Char_CarnivalDancer",
+      "category": "Characters",
+      "theme": "Brazil",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Characters/SK_Char_CarnivalDancer.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Characters/SK_Char_CarnivalDancer.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Characters/SK_Char_CarnivalDancer.SK_Char_CarnivalDancer",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 2576,
+        "LOD1": 1322,
+        "LOD2": 660
+      },
+      "materials": [
+        "M_Skin",
+        "M_SequinMagenta",
+        "M_FeatherTeal",
+        "M_Gold",
+        "M_Yellow",
+        "M_Hair",
+        "M_EyeWhite",
+        "M_EyePupil"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_Attach_Root",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Root"
+        },
+        {
+          "name": "SOCKET_Head",
+          "location_cm": [
+            0.0,
+            0.0,
+            108.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Head"
+        },
+        {
+          "name": "SOCKET_Hand_L",
+          "location_cm": [
+            -16.0,
+            -44.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Hand_L"
+        },
+        {
+          "name": "SOCKET_Hand_R",
+          "location_cm": [
+            16.0,
+            -44.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Hand_R"
+        }
+      ],
+      "bones": [
+        "Root",
+        "Pelvis",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "UpperArm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Thigh_L",
+        "Calf_L",
+        "UpperArm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Thigh_R",
+        "Calf_R"
+      ],
+      "bounds_cm": {
+        "min": [
+          -64.59,
+          -51.5,
+          -17.48
+        ],
+        "max": [
+          64.59,
+          26.62,
+          169.6
+        ],
+        "size": [
+          129.18,
+          78.12,
+          187.08
+        ]
+      },
+      "fbx_bytes": 507934,
+      "glb_bytes": 161860
+    },
+    {
+      "name": "SK_Char_BeachFootballer",
+      "category": "Characters",
+      "theme": "Brazil",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Characters/SK_Char_BeachFootballer.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Characters/SK_Char_BeachFootballer.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Characters/SK_Char_BeachFootballer.SK_Char_BeachFootballer",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 2020,
+        "LOD1": 1052,
+        "LOD2": 502
+      },
+      "materials": [
+        "M_JerseyYellow",
+        "M_TrimGreen",
+        "M_ShortsBlue",
+        "M_Skin",
+        "M_Hair",
+        "M_Shades",
+        "M_Cleat",
+        "M_EyeWhite",
+        "M_EyePupil"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_Attach_Root",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Root"
+        },
+        {
+          "name": "SOCKET_Head",
+          "location_cm": [
+            0.0,
+            0.0,
+            108.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Head"
+        },
+        {
+          "name": "SOCKET_Hand_L",
+          "location_cm": [
+            -16.0,
+            -44.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Hand_L"
+        },
+        {
+          "name": "SOCKET_Hand_R",
+          "location_cm": [
+            16.0,
+            -44.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Hand_R"
+        }
+      ],
+      "bones": [
+        "Root",
+        "Pelvis",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "UpperArm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Thigh_L",
+        "Calf_L",
+        "UpperArm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Thigh_R",
+        "Calf_R"
+      ],
+      "bounds_cm": {
+        "min": [
+          -35.37,
+          -51.5,
+          -17.48
+        ],
+        "max": [
+          35.37,
+          23.54,
+          129.0
+        ],
+        "size": [
+          70.74,
+          75.04,
+          146.48
+        ]
+      },
+      "fbx_bytes": 403442,
+      "glb_bytes": 129076
+    },
+    {
+      "name": "SK_Char_JungleExplorer",
+      "category": "Characters",
+      "theme": "Brazil",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Characters/SK_Char_JungleExplorer.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Characters/SK_Char_JungleExplorer.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Characters/SK_Char_JungleExplorer.SK_Char_JungleExplorer",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 2124,
+        "LOD1": 1078,
+        "LOD2": 530
+      },
+      "materials": [
+        "M_Khaki",
+        "M_Leather",
+        "M_ScarfRed",
+        "M_Skin",
+        "M_GoggleGlass",
+        "M_Brass",
+        "M_EyeWhite",
+        "M_EyePupil"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_Attach_Root",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Root"
+        },
+        {
+          "name": "SOCKET_Head",
+          "location_cm": [
+            0.0,
+            0.0,
+            108.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Head"
+        },
+        {
+          "name": "SOCKET_Hand_L",
+          "location_cm": [
+            -16.0,
+            -44.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Hand_L"
+        },
+        {
+          "name": "SOCKET_Hand_R",
+          "location_cm": [
+            16.0,
+            -44.0,
+            56.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": "Hand_R"
+        }
+      ],
+      "bones": [
+        "Root",
+        "Pelvis",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "UpperArm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Thigh_L",
+        "Calf_L",
+        "UpperArm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Thigh_R",
+        "Calf_R"
+      ],
+      "bounds_cm": {
+        "min": [
+          -35.37,
+          -51.5,
+          -17.48
+        ],
+        "max": [
+          35.37,
+          35.95,
+          131.44
+        ],
+        "size": [
+          70.74,
+          87.45,
+          148.92
+        ]
+      },
+      "fbx_bytes": 418911,
+      "glb_bytes": 133800
+    },
+    {
+      "name": "SM_Item_HaggisBomb",
+      "category": "Items",
+      "theme": "Scotland",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Items/SM_Item_HaggisBomb.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Items/SM_Item_HaggisBomb.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Items/SM_Item_HaggisBomb.SM_Item_HaggisBomb",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 884,
+        "LOD1": 452,
+        "LOD2": 220
+      },
+      "materials": [
+        "M_HaggisBody",
+        "M_TartanBand",
+        "M_Rope",
+        "M_Spark"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_ItemOrigin",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_VFX_Core",
+          "location_cm": [
+            0.0,
+            0.0,
+            98.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -40.0,
+          -40.0,
+          2.04
+        ],
+        "max": [
+          40.0,
+          40.0,
+          105.0
+        ],
+        "size": [
+          80.0,
+          80.0,
+          102.96
+        ]
+      },
+      "fbx_bytes": 169550,
+      "glb_bytes": 54316
+    },
+    {
+      "name": "SM_Item_BagpipeSonicBlast",
+      "category": "Items",
+      "theme": "Scotland",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Items/SM_Item_BagpipeSonicBlast.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Items/SM_Item_BagpipeSonicBlast.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Items/SM_Item_BagpipeSonicBlast.SM_Item_BagpipeSonicBlast",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 996,
+        "LOD1": 514,
+        "LOD2": 268
+      },
+      "materials": [
+        "M_BrassAmp",
+        "M_TartanBag",
+        "M_DarkWood",
+        "M_SonicGlow"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_ItemOrigin",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_VFX_Core",
+          "location_cm": [
+            0.0,
+            0.0,
+            34.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -60.5,
+          -114.17,
+          -25.58
+        ],
+        "max": [
+          60.5,
+          45.15,
+          93.58
+        ],
+        "size": [
+          121.0,
+          159.32,
+          119.16
+        ]
+      },
+      "fbx_bytes": 191968,
+      "glb_bytes": 63340
+    },
+    {
+      "name": "SM_Item_MapleSyrupSlick",
+      "category": "Items",
+      "theme": "Canada",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Items/SM_Item_MapleSyrupSlick.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Items/SM_Item_MapleSyrupSlick.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Items/SM_Item_MapleSyrupSlick.SM_Item_MapleSyrupSlick",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 1008,
+        "LOD1": 506,
+        "LOD2": 250
+      },
+      "materials": [
+        "M_SyrupAmber",
+        "M_BarrelWood",
+        "M_IronBand",
+        "M_FryGold",
+        "M_CheeseCurd"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_ItemOrigin",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_VFX_Core",
+          "location_cm": [
+            0.0,
+            0.0,
+            18.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -128.8,
+          -105.8,
+          -8.29
+        ],
+        "max": [
+          128.8,
+          108.0,
+          59.98
+        ],
+        "size": [
+          257.6,
+          213.8,
+          68.27
+        ]
+      },
+      "fbx_bytes": 180987,
+      "glb_bytes": 67464
+    },
+    {
+      "name": "SM_Item_SambaRocket",
+      "category": "Items",
+      "theme": "Brazil",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Items/SM_Item_SambaRocket.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Items/SM_Item_SambaRocket.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Items/SM_Item_SambaRocket.SM_Item_SambaRocket",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 560,
+        "LOD1": 310,
+        "LOD2": 128
+      },
+      "materials": [
+        "M_BrazilGreen",
+        "M_BrazilYellow",
+        "M_BrazilBlue",
+        "M_Magenta",
+        "M_Gold",
+        "M_JetGlow"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_ItemOrigin",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_VFX_Core",
+          "location_cm": [
+            0.0,
+            0.0,
+            36.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -29.13,
+          -74.0,
+          6.87
+        ],
+        "max": [
+          29.13,
+          76.0,
+          65.13
+        ],
+        "size": [
+          58.27,
+          150.0,
+          58.27
+        ]
+      },
+      "fbx_bytes": 105982,
+      "glb_bytes": 42280
+    },
+    {
+      "name": "SM_Item_CurlingStone",
+      "category": "Items",
+      "theme": "Canada",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Items/SM_Item_CurlingStone.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Items/SM_Item_CurlingStone.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Items/SM_Item_CurlingStone.SM_Item_CurlingStone",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 380,
+        "LOD1": 188,
+        "LOD2": 96
+      },
+      "materials": [
+        "M_GraniteDark",
+        "M_StrikeBand",
+        "M_HandleRed",
+        "M_Chrome"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_ItemOrigin",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_VFX_Core",
+          "location_cm": [
+            0.0,
+            0.0,
+            24.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -44.0,
+          -43.55,
+          0.0
+        ],
+        "max": [
+          44.0,
+          43.55,
+          59.8
+        ],
+        "size": [
+          88.0,
+          87.1,
+          59.8
+        ]
+      },
+      "fbx_bytes": 69398,
+      "glb_bytes": 30184
+    },
+    {
+      "name": "SM_Item_TartanShield",
+      "category": "Items",
+      "theme": "Scotland",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Items/SM_Item_TartanShield.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Items/SM_Item_TartanShield.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Items/SM_Item_TartanShield.SM_Item_TartanShield",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 888,
+        "LOD1": 470,
+        "LOD2": 210
+      },
+      "materials": [
+        "M_ShieldGlow",
+        "M_ArgyleGold",
+        "M_TartanRed"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_ItemOrigin",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_VFX_Core",
+          "location_cm": [
+            0.0,
+            0.0,
+            65.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -136.36,
+          -120.22,
+          -50.0
+        ],
+        "max": [
+          136.36,
+          120.22,
+          180.0
+        ],
+        "size": [
+          272.73,
+          240.43,
+          230.0
+        ]
+      },
+      "fbx_bytes": 178574,
+      "glb_bytes": 57196
+    },
+    {
+      "name": "SM_Item_BeaverDam",
+      "category": "Items",
+      "theme": "Canada",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Items/SM_Item_BeaverDam.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Items/SM_Item_BeaverDam.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Items/SM_Item_BeaverDam.SM_Item_BeaverDam",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 672,
+        "LOD1": 350,
+        "LOD2": 156
+      },
+      "materials": [
+        "M_Bark",
+        "M_ChewedTip",
+        "M_SignYellow",
+        "M_Leaf"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_ItemOrigin",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_VFX_Core",
+          "location_cm": [
+            0.0,
+            0.0,
+            55.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -143.5,
+          -22.17,
+          -1.88
+        ],
+        "max": [
+          143.5,
+          33.92,
+          123.0
+        ],
+        "size": [
+          287.0,
+          56.09,
+          124.88
+        ]
+      },
+      "fbx_bytes": 131493,
+      "glb_bytes": 51892
+    },
+    {
+      "name": "SM_Item_EspressoBoost",
+      "category": "Items",
+      "theme": "Brazil",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Items/SM_Item_EspressoBoost.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Items/SM_Item_EspressoBoost.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Items/SM_Item_EspressoBoost.SM_Item_EspressoBoost",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 1324,
+        "LOD1": 688,
+        "LOD2": 340
+      },
+      "materials": [
+        "M_CupWhite",
+        "M_CoffeeDark",
+        "M_MateGourd",
+        "M_YerbaGreen",
+        "M_Bombilla",
+        "M_BoostGlow"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_ItemOrigin",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_VFX_Core",
+          "location_cm": [
+            0.0,
+            0.0,
+            65.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -51.0,
+          -50.23,
+          1.0
+        ],
+        "max": [
+          51.0,
+          50.23,
+          95.91
+        ],
+        "size": [
+          102.0,
+          100.45,
+          94.91
+        ]
+      },
+      "fbx_bytes": 244512,
+      "glb_bytes": 84276
+    },
+    {
+      "name": "SM_Item_MooseAntlerAura",
+      "category": "Items",
+      "theme": "Canada",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Items/SM_Item_MooseAntlerAura.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Items/SM_Item_MooseAntlerAura.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Items/SM_Item_MooseAntlerAura.SM_Item_MooseAntlerAura",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 704,
+        "LOD1": 368,
+        "LOD2": 200
+      },
+      "materials": [
+        "M_AuraGold",
+        "M_AuraCore"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_ItemOrigin",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_VFX_Core",
+          "location_cm": [
+            0.0,
+            0.0,
+            65.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -127.63,
+          -147.4,
+          6.0
+        ],
+        "max": [
+          127.63,
+          106.65,
+          147.53
+        ],
+        "size": [
+          255.26,
+          254.05,
+          141.53
+        ]
+      },
+      "fbx_bytes": 146156,
+      "glb_bytes": 46868
+    },
+    {
+      "name": "SM_Item_MysteryCrate",
+      "category": "Items",
+      "theme": "Global",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Items/SM_Item_MysteryCrate.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Items/SM_Item_MysteryCrate.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Items/SM_Item_MysteryCrate.SM_Item_MysteryCrate",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 928,
+        "LOD1": 496,
+        "LOD2": 228
+      },
+      "materials": [
+        "M_CrateGlass",
+        "M_FrameGold",
+        "M_QuestionGlow"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_ItemOrigin",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_VFX_Core",
+          "location_cm": [
+            0.0,
+            0.0,
+            55.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -51.0,
+          -52.5,
+          4.0
+        ],
+        "max": [
+          51.0,
+          52.5,
+          106.0
+        ],
+        "size": [
+          102.0,
+          105.0,
+          102.0
+        ]
+      },
+      "fbx_bytes": 178054,
+      "glb_bytes": 55564
+    },
+    {
+      "name": "SM_Track_CA_MineTrestle",
+      "category": "Tracks",
+      "theme": "Canada",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_MineTrestle.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_MineTrestle.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_MineTrestle.SM_Track_CA_MineTrestle",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 552,
+        "LOD1": 282,
+        "LOD2": 140
+      },
+      "materials": [
+        "M_Timber",
+        "M_DarkBeam",
+        "M_RailSteel",
+        "M_Lantern"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_SplineStart",
+          "location_cm": [
+            0.0,
+            -800.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_SplineEnd",
+          "location_cm": [
+            0.0,
+            800.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -608.0,
+          -800.0,
+          -680.0
+        ],
+        "max": [
+          608.0,
+          800.0,
+          178.0
+        ],
+        "size": [
+          1216.0,
+          1600.0,
+          858.0
+        ]
+      },
+      "fbx_bytes": 104204,
+      "glb_bytes": 50940
+    },
+    {
+      "name": "SM_Track_CA_IceRiverBridge",
+      "category": "Tracks",
+      "theme": "Canada",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_IceRiverBridge.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_IceRiverBridge.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_IceRiverBridge.SM_Track_CA_IceRiverBridge",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 1248,
+        "LOD1": 658,
+        "LOD2": 320
+      },
+      "materials": [
+        "M_GlazeIce",
+        "M_SnowBank",
+        "M_Rock"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_SplineStart",
+          "location_cm": [
+            0.0,
+            -700.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_SplineEnd",
+          "location_cm": [
+            0.0,
+            700.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -512.25,
+          -700.0,
+          -255.0
+        ],
+        "max": [
+          512.25,
+          700.0,
+          80.25
+        ],
+        "size": [
+          1024.5,
+          1400.0,
+          335.25
+        ]
+      },
+      "fbx_bytes": 246092,
+      "glb_bytes": 83816
+    },
+    {
+      "name": "SM_Track_CA_MapleSyrupVat",
+      "category": "Tracks",
+      "theme": "Canada",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_MapleSyrupVat.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_MapleSyrupVat.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_MapleSyrupVat.SM_Track_CA_MapleSyrupVat",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 1328,
+        "LOD1": 704,
+        "LOD2": 338
+      },
+      "materials": [
+        "M_CedarStave",
+        "M_IronHoop",
+        "M_MapleSyrup",
+        "M_MapleRed"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_VFX_Pour",
+          "location_cm": [
+            0.0,
+            -310.0,
+            275.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -248.0,
+          -441.62,
+          0.0
+        ],
+        "max": [
+          248.0,
+          248.0,
+          531.0
+        ],
+        "size": [
+          496.0,
+          689.62,
+          531.0
+        ]
+      },
+      "fbx_bytes": 249754,
+      "glb_bytes": 81592
+    },
+    {
+      "name": "SM_Track_CA_LumberSawHazard",
+      "category": "Tracks",
+      "theme": "Canada",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_LumberSawHazard.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_LumberSawHazard.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_LumberSawHazard.SM_Track_CA_LumberSawHazard",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 600,
+        "LOD1": 312,
+        "LOD2": 152
+      },
+      "materials": [
+        "M_SawSteel",
+        "M_DangerRed",
+        "M_TimberFrame",
+        "M_WarningYellow"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_HazardPivot",
+          "location_cm": [
+            0.0,
+            0.0,
+            165.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -460.0,
+          -42.5,
+          -5.0
+        ],
+        "max": [
+          460.0,
+          42.5,
+          470.0
+        ],
+        "size": [
+          920.0,
+          85.0,
+          475.0
+        ]
+      },
+      "fbx_bytes": 112191,
+      "glb_bytes": 44816
+    },
+    {
+      "name": "SM_Track_CA_PineTree",
+      "category": "Tracks",
+      "theme": "Canada",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_PineTree.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_PineTree.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_PineTree.SM_Track_CA_PineTree",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 328,
+        "LOD1": 170,
+        "LOD2": 84
+      },
+      "materials": [
+        "M_Trunk",
+        "M_Pine",
+        "M_SnowCap"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_PropOrigin",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -220.0,
+          -220.0,
+          0.0
+        ],
+        "max": [
+          220.0,
+          220.0,
+          657.12
+        ],
+        "size": [
+          440.0,
+          440.0,
+          657.12
+        ]
+      },
+      "fbx_bytes": 57146,
+      "glb_bytes": 28176
+    },
+    {
+      "name": "SM_Track_CA_BoostPad",
+      "category": "Tracks",
+      "theme": "Canada",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_BoostPad.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_BoostPad.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_BoostPad.SM_Track_CA_BoostPad",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 200,
+        "LOD1": 96,
+        "LOD2": 48
+      },
+      "materials": [
+        "M_Frame",
+        "M_MapleBoost",
+        "M_GoldChevron"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_BoostForward",
+          "location_cm": [
+            0.0,
+            -280.0,
+            15.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -230.0,
+          -310.0,
+          0.0
+        ],
+        "max": [
+          230.0,
+          310.0,
+          17.0
+        ],
+        "size": [
+          460.0,
+          620.0,
+          17.0
+        ]
+      },
+      "fbx_bytes": 38393,
+      "glb_bytes": 18884
+    },
+    {
+      "name": "SM_Track_SC_CastleBattlement",
+      "category": "Tracks",
+      "theme": "Scotland",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_CastleBattlement.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_CastleBattlement.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_CastleBattlement.SM_Track_SC_CastleBattlement",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 1120,
+        "LOD1": 584,
+        "LOD2": 288
+      },
+      "materials": [
+        "M_CastleStone",
+        "M_MossStone",
+        "M_DrawbridgeWood",
+        "M_TartanBanner"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_SplineStart",
+          "location_cm": [
+            0.0,
+            -800.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_SplineEnd",
+          "location_cm": [
+            0.0,
+            800.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -830.0,
+          -800.0,
+          -65.0
+        ],
+        "max": [
+          830.0,
+          800.0,
+          970.0
+        ],
+        "size": [
+          1660.0,
+          1600.0,
+          1035.0
+        ]
+      },
+      "fbx_bytes": 213754,
+      "glb_bytes": 67824
+    },
+    {
+      "name": "SM_Track_SC_TartanBoostPad",
+      "category": "Tracks",
+      "theme": "Scotland",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_TartanBoostPad.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_TartanBoostPad.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_TartanBoostPad.SM_Track_SC_TartanBoostPad",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 172,
+        "LOD1": 92,
+        "LOD2": 44
+      },
+      "materials": [
+        "M_StoneTrim",
+        "M_TartanGlowRed",
+        "M_TartanGlowGreen",
+        "M_NeonGold"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_BoostForward",
+          "location_cm": [
+            0.0,
+            -290.0,
+            15.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -240.0,
+          -320.0,
+          0.0
+        ],
+        "max": [
+          240.0,
+          320.0,
+          17.0
+        ],
+        "size": [
+          480.0,
+          640.0,
+          17.0
+        ]
+      },
+      "fbx_bytes": 36083,
+      "glb_bytes": 21044
+    },
+    {
+      "name": "SM_Track_SC_LochBridge",
+      "category": "Tracks",
+      "theme": "Scotland",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_LochBridge.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_LochBridge.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_LochBridge.SM_Track_SC_LochBridge",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 848,
+        "LOD1": 428,
+        "LOD2": 208
+      },
+      "materials": [
+        "M_WetStone",
+        "M_Moss",
+        "M_LanternGlow",
+        "M_Iron"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_SplineStart",
+          "location_cm": [
+            0.0,
+            -800.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_SplineEnd",
+          "location_cm": [
+            0.0,
+            800.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -567.5,
+          -800.0,
+          -580.0
+        ],
+        "max": [
+          567.5,
+          800.0,
+          323.0
+        ],
+        "size": [
+          1135.0,
+          1600.0,
+          903.0
+        ]
+      },
+      "fbx_bytes": 161904,
+      "glb_bytes": 55524
+    },
+    {
+      "name": "SM_Track_SC_RollingBoulder",
+      "category": "Tracks",
+      "theme": "Scotland",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_RollingBoulder.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_RollingBoulder.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_RollingBoulder.SM_Track_SC_RollingBoulder",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 504,
+        "LOD1": 266,
+        "LOD2": 126
+      },
+      "materials": [
+        "M_Granite",
+        "M_MossPatch",
+        "M_RuneGlow"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_HazardCenter",
+          "location_cm": [
+            0.0,
+            0.0,
+            175.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -177.44,
+          -165.64,
+          -3.5
+        ],
+        "max": [
+          177.44,
+          155.77,
+          353.5
+        ],
+        "size": [
+          354.87,
+          321.41,
+          357.0
+        ]
+      },
+      "fbx_bytes": 104931,
+      "glb_bytes": 34912
+    },
+    {
+      "name": "SM_Track_SC_ThistleBanner",
+      "category": "Tracks",
+      "theme": "Scotland",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_ThistleBanner.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_ThistleBanner.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_ThistleBanner.SM_Track_SC_ThistleBanner",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 248,
+        "LOD1": 126,
+        "LOD2": 58
+      },
+      "materials": [
+        "M_WoodPole",
+        "M_BannerCloth",
+        "M_GoldTrim",
+        "M_Thistle"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_PropOrigin",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -34.0,
+          -32.34,
+          0.0
+        ],
+        "max": [
+          200.0,
+          32.34,
+          674.0
+        ],
+        "size": [
+          234.0,
+          64.67,
+          674.0
+        ]
+      },
+      "fbx_bytes": 50013,
+      "glb_bytes": 21500
+    },
+    {
+      "name": "SM_Track_SC_StoneArch",
+      "category": "Tracks",
+      "theme": "Scotland",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_StoneArch.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_StoneArch.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_StoneArch.SM_Track_SC_StoneArch",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 192,
+        "LOD1": 96,
+        "LOD2": 48
+      },
+      "materials": [
+        "M_Stone",
+        "M_Moss"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_ArchCenter",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -790.0,
+          -125.0,
+          0.0
+        ],
+        "max": [
+          790.0,
+          125.0,
+          872.5
+        ],
+        "size": [
+          1580.0,
+          250.0,
+          872.5
+        ]
+      },
+      "fbx_bytes": 40629,
+      "glb_bytes": 14064
+    },
+    {
+      "name": "SM_Track_BR_FavelaFacade",
+      "category": "Tracks",
+      "theme": "Brazil",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_FavelaFacade.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_FavelaFacade.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_FavelaFacade.SM_Track_BR_FavelaFacade",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 608,
+        "LOD1": 312,
+        "LOD2": 148
+      },
+      "materials": [
+        "M_Coral",
+        "M_SunYellow",
+        "M_Teal",
+        "M_RoofTile",
+        "M_WindowDark",
+        "M_Concrete"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_PropOrigin",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -547.5,
+          -237.5,
+          0.0
+        ],
+        "max": [
+          747.5,
+          277.5,
+          754.5
+        ],
+        "size": [
+          1295.0,
+          515.0,
+          754.5
+        ]
+      },
+      "fbx_bytes": 115495,
+      "glb_bytes": 43764
+    },
+    {
+      "name": "SM_Track_BR_CarnivalFloat",
+      "category": "Tracks",
+      "theme": "Brazil",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_CarnivalFloat.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_CarnivalFloat.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_CarnivalFloat.SM_Track_BR_CarnivalFloat",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 1364,
+        "LOD1": 718,
+        "LOD2": 354
+      },
+      "materials": [
+        "M_Gold",
+        "M_Magenta",
+        "M_Teal",
+        "M_Yellow",
+        "M_NeonGlow"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_VFX_Confetti",
+          "location_cm": [
+            0.0,
+            0.0,
+            560.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -455.56,
+          -565.0,
+          20.0
+        ],
+        "max": [
+          455.56,
+          565.0,
+          800.0
+        ],
+        "size": [
+          911.11,
+          1130.0,
+          780.0
+        ]
+      },
+      "fbx_bytes": 271972,
+      "glb_bytes": 80288
+    },
+    {
+      "name": "SM_Track_BR_VineBridge",
+      "category": "Tracks",
+      "theme": "Brazil",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_VineBridge.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_VineBridge.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_VineBridge.SM_Track_BR_VineBridge",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 960,
+        "LOD1": 510,
+        "LOD2": 238
+      },
+      "materials": [
+        "M_Bamboo",
+        "M_VineGreen",
+        "M_JungleWood"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_SplineStart",
+          "location_cm": [
+            0.0,
+            -800.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_SplineEnd",
+          "location_cm": [
+            0.0,
+            800.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -542.0,
+          -807.42,
+          -34.0
+        ],
+        "max": [
+          542.0,
+          807.42,
+          340.0
+        ],
+        "size": [
+          1084.0,
+          1614.84,
+          374.0
+        ]
+      },
+      "fbx_bytes": 178552,
+      "glb_bytes": 58784
+    },
+    {
+      "name": "SM_Track_BR_Boardwalk",
+      "category": "Tracks",
+      "theme": "Brazil",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_Boardwalk.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_Boardwalk.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_Boardwalk.SM_Track_BR_Boardwalk",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 256,
+        "LOD1": 134,
+        "LOD2": 66
+      },
+      "materials": [
+        "M_BoardwalkWood",
+        "M_Sand",
+        "M_WaveWhite",
+        "M_WaveDark",
+        "M_UmbrellaTeal"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_SplineStart",
+          "location_cm": [
+            0.0,
+            -800.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        },
+        {
+          "name": "SOCKET_SplineEnd",
+          "location_cm": [
+            0.0,
+            800.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -630.0,
+          -800.0,
+          -50.0
+        ],
+        "max": [
+          865.0,
+          800.0,
+          392.5
+        ],
+        "size": [
+          1495.0,
+          1600.0,
+          442.5
+        ]
+      },
+      "fbx_bytes": 47174,
+      "glb_bytes": 27300
+    },
+    {
+      "name": "SM_Track_BR_PalmTree",
+      "category": "Tracks",
+      "theme": "Brazil",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_PalmTree.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_PalmTree.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_PalmTree.SM_Track_BR_PalmTree",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 628,
+        "LOD1": 326,
+        "LOD2": 154
+      },
+      "materials": [
+        "M_PalmTrunk",
+        "M_FrondGreen",
+        "M_Coconut"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_PropOrigin",
+          "location_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -187.57,
+          -265.36,
+          -5.5
+        ],
+        "max": [
+          457.57,
+          295.36,
+          795.76
+        ],
+        "size": [
+          645.15,
+          560.72,
+          801.26
+        ]
+      },
+      "fbx_bytes": 124876,
+      "glb_bytes": 39756
+    },
+    {
+      "name": "SM_Track_BR_BoostPad",
+      "category": "Tracks",
+      "theme": "Brazil",
+      "backend": "standalone_python",
+      "fbx_path": "Content/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_BoostPad.fbx",
+      "glb_path": "Content/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_BoostPad.glb",
+      "ue5_asset_path": "/Game/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_BoostPad.SM_Track_BR_BoostPad",
+      "has_uvs": true,
+      "lods": {
+        "LOD0": 148,
+        "LOD1": 84,
+        "LOD2": 36
+      },
+      "materials": [
+        "M_PadBase",
+        "M_SambaGreen",
+        "M_SambaGold"
+      ],
+      "sockets": [
+        {
+          "name": "SOCKET_BoostForward",
+          "location_cm": [
+            0.0,
+            -285.0,
+            15.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent_bone": null
+        }
+      ],
+      "bones": [],
+      "bounds_cm": {
+        "min": [
+          -240.0,
+          -310.0,
+          0.0
+        ],
+        "max": [
+          240.0,
+          310.0,
+          17.0
+        ],
+        "size": [
+          480.0,
+          620.0,
+          17.0
+        ]
+      },
+      "fbx_bytes": 32484,
+      "glb_bytes": 17668
+    }
+  ]
+}

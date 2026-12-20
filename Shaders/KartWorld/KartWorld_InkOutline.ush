@@ -1,0 +1,88 @@
+// =============================================================================
+// KartWorld_InkOutline.ush
+// Depth + World-Normal Sobel Ink Outline Post-Process (4K Cartoon Readability)
+// Target: UE5 PP_KW_ToonOutline (Post-Process Material, Before Tonemapping)
+// Budget: 9-tap separable/Sobel depth+normal check with distance fade and
+//         viewport-aware line thickness for 1P 4K, 2P 3840x1080, 4P 1920x1080.
+// =============================================================================
+
+#ifndef KARTWORLD_INK_OUTLINE_USH
+#define KARTWORLD_INK_OUTLINE_USH
+
+// Compute Sobel gradient magnitude from 3x3 scalar depth samples (in UE5 cm).
+// Samples ordered row-major:
+//   d0 d1 d2
+//   d3 d4 d5
+//   d6 d7 d8
+float KW_DepthSobelEdge(
+    float d0, float d1, float d2,
+    float d3, float d4, float d5,
+    float d6, float d7, float d8,
+    float DepthThreshold,
+    float GrazingScale)
+{
+    float gx = (-d0 + d2) + 2.0f * (-d3 + d5) + (-d6 + d8);
+    float gy = (-d0 - 2.0f * d1 - d2) + (d6 + 2.0f * d7 + d8);
+    float grad = sqrt(gx * gx + gy * gy);
+
+    // Normalize gradient by center depth so outlines remain thickness-consistent
+    float centerDepth = max(d4, 50.0f);
+    float normalized = grad / (centerDepth * max(GrazingScale, 0.25f));
+    return smoothstep(DepthThreshold * 0.65f, DepthThreshold * 1.35f, normalized);
+}
+
+// Compute Sobel gradient magnitude from 3x3 WorldNormal samples.
+float KW_NormalSobelEdge(
+    float3 n0, float3 n1, float3 n2,
+    float3 n3, float3 n4, float3 n5,
+    float3 n6, float3 n7, float3 n8,
+    float NormalThreshold)
+{
+    float3 gx = (-n0 + n2) + 2.0f * (-n3 + n5) + (-n6 + n8);
+    float3 gy = (-n0 - 2.0f * n1 - n2) + (n6 + 2.0f * n7 + n8);
+    float grad = sqrt(dot(gx, gx) + dot(gy, gy));
+    return smoothstep(NormalThreshold * 0.70f, NormalThreshold * 1.30f, grad);
+}
+
+// Distance fade keeps foreground karts/racers/hazards crisp while fading ink
+// out over distant mountains/skyboxes to prevent 4K sub-pixel shimmer.
+float KW_OutlineDistanceFade(float SceneDepthCm, float FadeStartCm, float FadeEndCm)
+{
+    float denom = max(FadeEndCm - FadeStartCm, 1.0f);
+    float t = saturate((SceneDepthCm - FadeStartCm) / denom);
+    return 1.0f - (t * t * (3.0f - 2.0f * t));
+}
+
+// Adaptive pixel thickness multiplier:
+//   NumPlayers == 1 (3840x2160) -> 2.0 px outline
+//   NumPlayers == 2 (3840x1080) -> 1.5 px outline
+//   NumPlayers >= 3 (1920x1080) -> 1.15 px outline
+float KW_GetSplitScreenOutlineThickness(float BaseThicknessPx, float ActiveViewportCount)
+{
+    float scale = (ActiveViewportCount > 2.5f) ? 0.58f : ((ActiveViewportCount > 1.5f) ? 0.75f : 1.0f);
+    return max(BaseThicknessPx * scale, 1.0f);
+}
+
+// Combine depth & normal edges with colored cartoon ink compositing.
+// InkColor is multiplied gently by SceneColor so outlines never look harsh black.
+float3 KW_CompositeInkOutline(
+    float3 SceneColor,
+    float DepthEdge,
+    float NormalEdge,
+    float CenterDepthCm,
+    float3 InkColor,
+    float InkOpacity,
+    float FadeStartCm,
+    float FadeEndCm,
+    float CustomStencilMask)
+{
+    float fade = KW_OutlineDistanceFade(CenterDepthCm, FadeStartCm, FadeEndCm);
+    // Boost edge crispness slightly on CustomDepth-tagged karts & characters (stencil > 0)
+    float heroBoost = (CustomStencilMask > 0.5f) ? 1.15f : 1.0f;
+    float edgeMask = saturate(max(DepthEdge, NormalEdge * 0.82f) * fade * heroBoost);
+
+    float3 tintedInk = lerp(InkColor, SceneColor * InkColor * 0.45f, 0.35f);
+    return lerp(SceneColor, tintedInk, edgeMask * saturate(InkOpacity));
+}
+
+#endif // KARTWORLD_INK_OUTLINE_USH

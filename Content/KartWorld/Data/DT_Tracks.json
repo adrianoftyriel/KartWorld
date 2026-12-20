@@ -1,0 +1,89 @@
+[
+  {
+    "Name": "Canada_RockyMountainMine",
+    "TrackId": "Canada_RockyMountainMine",
+    "DisplayName": "Rocky Mountain Mine & Maple Run",
+    "Country": "Canada",
+    "LevelAssetPath": "/Game/KartWorld/Maps/L_Canada_RockyMountainMine.L_Canada_RockyMountainMine",
+    "NumLaps": 3,
+    "TrackWidthCm": 1400.0,
+    "EstimatedLapLengthCm": 62000.0,
+    "ParTimeSeconds": 115.0,
+    "AmbientShadowTintHex": "#2C4872",
+    "SunLightColorHex": "#FFF3D9",
+    "OutlineInkColorHex": "#161B29",
+    "FogColorHex": "#BFE2F5",
+    "RoadMeshPaths": [
+      "/Game/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_MineTrestle.SM_Track_CA_MineTrestle",
+      "/Game/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_IceRiverBridge.SM_Track_CA_IceRiverBridge"
+    ],
+    "HazardMeshPaths": [
+      "/Game/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_LumberSawHazard.SM_Track_CA_LumberSawHazard"
+    ],
+    "PropMeshPaths": [
+      "/Game/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_MapleSyrupVat.SM_Track_CA_MapleSyrupVat",
+      "/Game/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_PineTree.SM_Track_CA_PineTree"
+    ],
+    "BoostPadMeshPath": "/Game/KartWorld/Meshes/Tracks/Canada/SM_Track_CA_BoostPad.SM_Track_CA_BoostPad",
+    "BoostPadMaterial": "/Game/KartWorld/Materials/Instances/MI_KW_BoostPad_Canada.MI_KW_BoostPad_Canada",
+    "MinimapTexturePath": "/Game/KartWorld/UI/Minimaps/T_Minimap_Canada.T_Minimap_Canada"
+  },
+  {
+    "Name": "Scotland_HighlandLoch",
+    "TrackId": "Scotland_HighlandLoch",
+    "DisplayName": "Highland Loch & Castle Circuit",
+    "Country": "Scotland",
+    "LevelAssetPath": "/Game/KartWorld/Maps/L_Scotland_HighlandLoch.L_Scotland_HighlandLoch",
+    "NumLaps": 3,
+    "TrackWidthCm": 1350.0,
+    "EstimatedLapLengthCm": 66500.0,
+    "ParTimeSeconds": 124.0,
+    "AmbientShadowTintHex": "#263B59",
+    "SunLightColorHex": "#E8F0FF",
+    "OutlineInkColorHex": "#141824",
+    "FogColorHex": "#9BB3C7",
+    "RoadMeshPaths": [
+      "/Game/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_CastleBattlement.SM_Track_SC_CastleBattlement",
+      "/Game/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_LochBridge.SM_Track_SC_LochBridge"
+    ],
+    "HazardMeshPaths": [
+      "/Game/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_RollingBoulder.SM_Track_SC_RollingBoulder"
+    ],
+    "PropMeshPaths": [
+      "/Game/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_ThistleBanner.SM_Track_SC_ThistleBanner",
+      "/Game/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_StoneArch.SM_Track_SC_StoneArch"
+    ],
+    "BoostPadMeshPath": "/Game/KartWorld/Meshes/Tracks/Scotland/SM_Track_SC_TartanBoostPad.SM_Track_SC_TartanBoostPad",
+    "BoostPadMaterial": "/Game/KartWorld/Materials/Instances/MI_KW_BoostPad_ScotlandTartan.MI_KW_BoostPad_ScotlandTartan",
+    "MinimapTexturePath": "/Game/KartWorld/UI/Minimaps/T_Minimap_Scotland.T_Minimap_Scotland"
+  },
+  {
+    "Name": "Brazil_CarnivalCoast",
+    "TrackId": "Brazil_CarnivalCoast",
+    "DisplayName": "Carnival Coast & Jungle Canopy",
+    "Country": "Brazil",
+    "LevelAssetPath": "/Game/KartWorld/Maps/L_Brazil_CarnivalCoast.L_Brazil_CarnivalCoast",
+    "NumLaps": 3,
+    "TrackWidthCm": 1450.0,
+    "EstimatedLapLengthCm": 64000.0,
+    "ParTimeSeconds": 118.0,
+    "AmbientShadowTintHex": "#333D75",
+    "SunLightColorHex": "#FFF5C8",
+    "OutlineInkColorHex": "#1B1528",
+    "FogColorHex": "#FFE3B3",
+    "RoadMeshPaths": [
+      "/Game/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_VineBridge.SM_Track_BR_VineBridge",
+      "/Game/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_Boardwalk.SM_Track_BR_Boardwalk"
+    ],
+    "HazardMeshPaths": [
+      "/Game/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_CarnivalFloat.SM_Track_BR_CarnivalFloat"
+    ],
+    "PropMeshPaths": [
+      "/Game/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_FavelaFacade.SM_Track_BR_FavelaFacade",
+      "/Game/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_PalmTree.SM_Track_BR_PalmTree"
+    ],
+    "BoostPadMeshPath": "/Game/KartWorld/Meshes/Tracks/Brazil/SM_Track_BR_BoostPad.SM_Track_BR_BoostPad",
+    "BoostPadMaterial": "/Game/KartWorld/Materials/Instances/MI_KW_BoostPad_BrazilSamba.MI_KW_BoostPad_BrazilSamba",
+    "MinimapTexturePath": "/Game/KartWorld/UI/Minimaps/T_Minimap_Brazil.T_Minimap_Brazil"
+  }
+]
